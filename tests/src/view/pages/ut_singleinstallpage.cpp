@@ -471,3 +471,40 @@ TEST_F(UT_SingleInstallpage, UT_SingleInstallpage_slotDependPackages)
     EXPECT_EQ(1, pair.first.size());
     EXPECT_FALSE(page->m_showDependsButton->isVisible());
 }
+
+typedef int (*QDialogExecFptr)(QDialog *);
+QDialogExecFptr singlepage_dialog_exec = (QDialogExecFptr)(&QDialog::exec);
+
+int stud_singlepage_exec()
+{
+    return 0;
+}
+
+TEST_F(UT_SingleInstallpage, UT_SingleInstallpage_ShowKeepModeFailed)
+{
+    Stub stub;
+    stub.set(ADDR(Backend, init), stud_singleinit);
+    stub.set(ADDR(DebFile, packageName), stud_singlepackageName);
+    stub.set(ADDR(DebFile, version), stud_singleversion);
+    stub.set(ADDR(DebFile, longDescription), stud_singlelongDescription);
+    stub.set(ADDR(DebFile, filePath), stud_singlefilePath);
+    stub.set(ADDR(DebFile, architecture), stud_singlearchitecture);
+    stub.set(ADDR(DebFile, shortDescription), stud_singleshortDescription);
+    stub.set(ADDR(PackagesManager, getPackageDependsStatus), stud_singlegetPackageDependsStatus);
+    stub.set(ADDR(PackagesManager, packageInstallStatus), stud_singlepackageInstallStatus);
+    stub.set(ADDR(DebListModel, slotInstallPackages), stud_installPackages);
+    stub.set(ADDR(DebListModel, slotUninstallPackage), stud_singleuninstallPackage);
+    stub.set(ADDR(QModelIndex, data), stu_data);
+    stub.set(ADDR(DebListModel, recheckPackagePath), stud_recheckPackagePath);
+    stub.set(singlepage_dialog_exec, stud_singlepage_exec);
+
+    model = new DebListModel();
+    usleep(100 * 1000);
+    model->m_packagesManager->m_preparedPackages.append("test");
+    model->m_packagesManager->m_preparedPackages.append("test1");
+    page = new SingleInstallPage(model);
+    usleep(100 * 1000);
+
+    page->showKeepModeFailed();
+    SUCCEED();
+}

@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2024 UnionTech Software Technology Co., Ltd.
+// SPDX-FileCopyrightText: 2024 - 2026 UnionTech Software Technology Co., Ltd.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
@@ -11,7 +11,7 @@
 
 namespace Deb {
 
-bool needRemoveByVersion(const QString &installed_version, const QString &conflict_version, QApt::RelationType type)
+bool DebPackage::needRemoveByVersion(const QString &installed_version, const QString &conflict_version, QApt::RelationType type)
 {
     // 如果版本条件为空，则需要移除
     if (conflict_version.isEmpty()) {
@@ -132,7 +132,7 @@ void DebPackage::setMarkedPackages(const QStringList &installDepends)
     for (const QApt::DependencyItem &item : selfRemovePackages) {
         for (const QApt::DependencyInfo &info : item) {
             QApt::Package *package = backend->package(info.packageName());
-            if (package && package->isInstalled() && needRemoveByVersion(package->installedVersion(), info.packageVersion(), info.relationType())) {
+            if (package && package->isInstalled() && DebPackage::needRemoveByVersion(package->installedVersion(), info.packageVersion(), info.relationType())) {
                 m_removePackages << package->name();
             }
         }

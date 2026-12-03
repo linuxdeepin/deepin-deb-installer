@@ -445,7 +445,7 @@ void MultipleInstallPage::showKeepModeFailed()
     dialog.setModal(true);
     dialog.setIcon(QIcon::fromTheme("di_popwarning"));
     dialog.setTitle(tr("无法保留软件并安装"));
-    dialog.setMessage(tr("安装已终止，未执行安装或卸载。"));
+    dialog.setMessage(tr("存在已安装软件包与待安装包冲突，无法在保留这些包的前提下完成安装。安装已终止，未执行安装或卸载。"));
     dialog.addButton(tr("返回安装页"), true, DDialog::ButtonRecommend);
     dialog.exec();
 }
