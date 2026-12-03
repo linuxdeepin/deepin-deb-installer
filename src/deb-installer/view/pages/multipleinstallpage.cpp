@@ -417,7 +417,7 @@ bool MultipleInstallPage::confirmRemovePackages()
     }
 
     const auto choice = RemovePackagesDialog::exec(
-            this, tr("%1 个软件包").arg(targetCount), allPackages);
+            this, tr("%1 package(s)").arg(targetCount), allPackages);
     if (choice == RemovePackagesDialog::Cancel) {
         QaptKeepModeCompat::setKeepMode(backend, false);
         return false;
@@ -444,9 +444,9 @@ void MultipleInstallPage::showKeepModeFailed()
     DDialog dialog(this);
     dialog.setModal(true);
     dialog.setIcon(QIcon::fromTheme("di_popwarning"));
-    dialog.setTitle(tr("无法保留软件并安装"));
-    dialog.setMessage(tr("安装已终止，未执行安装或卸载。"));
-    dialog.addButton(tr("返回安装页"), true, DDialog::ButtonRecommend);
+    dialog.setTitle(tr("Unable to keep installed packages and install"));
+    dialog.setMessage(tr("The installation has been terminated; no packages were installed or removed."));
+    dialog.addButton(tr("Back to Installation"), true, DDialog::ButtonRecommend);
     dialog.exec();
 }
 

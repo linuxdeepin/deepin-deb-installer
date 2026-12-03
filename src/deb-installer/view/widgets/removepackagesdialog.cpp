@@ -30,9 +30,9 @@ Choice exec(QWidget *parent, const QString &targetText, const QStringList &remov
     DDialog dialog(parent);
     dialog.setModal(true);
     dialog.setIcon(QIcon::fromTheme("di_popwarning"));
-    dialog.setTitle(QCoreApplication::translate("RemovePackagesDialog", "是否卸载其他软件？"));
+    dialog.setTitle(QCoreApplication::translate("RemovePackagesDialog", "Remove other packages?"));
     dialog.setMessage(QCoreApplication::translate("RemovePackagesDialog",
-            "本次安装 %1 计划卸载 %2 个软件包，可能影响使用。")
+            "Installing %1 will remove %2 package(s), which may affect your system.")
             .arg(targetText)
             .arg(removePackages.size()));
 
@@ -46,7 +46,7 @@ Choice exec(QWidget *parent, const QString &targetText, const QStringList &remov
 
     // 详情：默认收起
     auto *detailButton = new DCommandLinkButton(
-            QCoreApplication::translate("RemovePackagesDialog", "查看详情"), &dialog);
+            QCoreApplication::translate("RemovePackagesDialog", "Show details"), &dialog);
     auto *detailView = new DTextEdit(&dialog);
     detailView->setReadOnly(true);
     detailView->setFixedHeight(100);
@@ -58,7 +58,7 @@ Choice exec(QWidget *parent, const QString &targetText, const QStringList &remov
         if (backend) {
             if (auto *pkg = backend->package(name)) {
                 detailText += QCoreApplication::translate("RemovePackagesDialog",
-                        "%1  版本 %2  %3\n")
+                        "%1  version %2  %3\n")
                         .arg(name)
                         .arg(pkg->installedVersion())
                         .arg(QString(pkg->architecture()));
@@ -83,11 +83,11 @@ Choice exec(QWidget *parent, const QString &targetText, const QStringList &remov
                 });
             });
 
-    dialog.addButton(QCoreApplication::translate("RemovePackagesDialog", "取消安装"),
+    dialog.addButton(QCoreApplication::translate("RemovePackagesDialog", "Cancel Installation"),
             false, DDialog::ButtonNormal);  // 0
-    dialog.addButton(QCoreApplication::translate("RemovePackagesDialog", "保留并安装"),
+    dialog.addButton(QCoreApplication::translate("RemovePackagesDialog", "Keep and Install"),
             true, DDialog::ButtonRecommend);  // 1
-    dialog.addButton(QCoreApplication::translate("RemovePackagesDialog", "卸载并安装"),
+    dialog.addButton(QCoreApplication::translate("RemovePackagesDialog", "Uninstall and Install"),
             false, DDialog::ButtonWarning);  // 2
 
     // 老 libqapt 没有 keep 模式符号：禁用“保留并安装”，但不影响卸载/取消
@@ -95,7 +95,7 @@ Choice exec(QWidget *parent, const QString &targetText, const QStringList &remov
         if (QAbstractButton *keepButton = dialog.getButton(1)) {
             keepButton->setEnabled(false);
             keepButton->setToolTip(QCoreApplication::translate("RemovePackagesDialog",
-                    "当前系统的包管理组件不支持保留安装"));
+                    "The package management component on this system does not support keeping installed packages."));
         }
         dialog.setDefaultButton(0);
     }
