@@ -86,6 +86,7 @@ public:
         PackageDependsStatusRole,           //包的依赖状态
         PackageAvailableDependsListRole,    //包可用的依赖
         PackageFailReasonRole,              //包安装失败的原因
+        PackageFailCodeRole,                //包安装失败的错误码
         PackageOperateStatusRole,           //包的操作状态
         PackageReverseDependsListRole,      //依赖于此包的程序
 

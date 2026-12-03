@@ -186,6 +186,11 @@ private:
      */
     void setAuthDependsSuccess();
 
+    /**
+     * @brief showKeepModeFailed 显示"无法保留软件并安装"弹窗
+     */
+    void showKeepModeFailed();
+
 private slots:
 
     /**

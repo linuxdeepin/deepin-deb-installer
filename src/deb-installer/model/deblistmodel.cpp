@@ -7,6 +7,7 @@
 #include "manager/PackageDependsStatus.h"
 #include "packageanalyzer.h"
 #include "utils/qaptkeepmodecompat.h"
+#include "utils/deb_package.h"
 #include "view/pages/AptConfigMessage.h"
 #include "view/pages/settingdialog.h"
 #include "utils/utils.h"
@@ -290,6 +291,29 @@ bool DebListModel::checkKeepModeForAll()
             ok = false;
             break;
         }
+
+        // 额外检查 deb 自身的 Conflicts/Breaks 是否指向已安装包，
+        // apt 求解器可能不报告此类冲突，需在此预检拦截
+        const DebFile deb(m_packagesManager->package(i));
+        if (deb.isValid()) {
+            const QList<DependencyItem> conflictItems = deb.breaks() + deb.conflicts();
+            for (const DependencyItem &item : conflictItems) {
+                for (const DependencyInfo &info : item) {
+                    Package *pkg = backend->package(info.packageName());
+                    if (pkg && pkg->isInstalled()
+                        && Deb::DebPackage::needRemoveByVersion(pkg->installedVersion(),
+                                                           info.packageVersion(),
+                                                           info.relationType())) {
+                        ok = false;
+                        break;
+                    }
+                }
+                if (!ok)
+                    break;
+            }
+        }
+        if (!ok)
+            break;
     }
 
     QaptKeepModeCompat::setKeepMode(backend, false);
@@ -357,6 +381,8 @@ QVariant DebListModel::data(const QModelIndex &index, int role) const
         return Utils::fromSpecialEncoding(longDescription);         //获取当前index包的长描述
     case PackageFailReasonRole:
         return packageFailedReason(currentRow);                              //获取当前index包的安装失败的原因
+    case PackageFailCodeRole:
+        return m_packageFailCode.value(m_packagesManager->getPackageMd5(currentRow));   //获取当前index包的安装失败的错误码
     case PackageOperateStatusRole: {
         auto md5 = m_packagesManager->getPackageMd5(currentRow);
         if (m_packageOperateStatus.contains(md5))                     //获取当前包的操作状态
@@ -933,6 +959,30 @@ void DebListModel::installDebs()
         m_keepAbort = true;      // 批量下终止剩余包，避免部分安装继续扩大
         bumpInstallIndex();
         return;
+    }
+
+    // keep 模式下，deb 自身的 conflicts/breaks 指向已安装包时，
+    // 无论走依赖解析路径还是直接安装路径，都会绕过 keep 模式导致冲突包被删除，
+    // 在分支之前统一拦截，命中则标记 KeepModeFailed 并返回
+    if (QaptKeepModeCompat::keepMode(backend)) {
+        const QList<DependencyItem> conflictItems = deb.breaks() + deb.conflicts();
+        for (const DependencyItem &item : conflictItems) {
+            for (const DependencyInfo &info : item) {
+                Package *pkg = backend->package(info.packageName());
+                if (pkg && pkg->isInstalled()
+                    && Deb::DebPackage::needRemoveByVersion(pkg->installedVersion(),
+                                                       info.packageVersion(),
+                                                       info.relationType())) {
+                    refreshOperatingPackageStatus(Failed);
+                    m_packageFailCode.insert(m_operatingPackageMd5, KeepModeFailed);
+                    m_packageFailReason.insert(m_operatingPackageMd5, tr("无法保留软件并安装"));
+                    emit signalAppendOutputInfo(tr("Keep mode failed: no zero-removal plan"));
+                    m_keepAbort = true;
+                    bumpInstallIndex();
+                    return;
+                }
+            }
+        }
     }
 
     if (dependsStat.isBreak() || dependsStat.isAuthCancel() || dependsStat.status == DebListModel::ArchBreak) {          //依赖不满足或者下载wine依赖时授权被取消
