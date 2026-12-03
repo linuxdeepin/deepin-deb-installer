@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2024 UnionTech Software Technology Co., Ltd.
+// SPDX-FileCopyrightText: 2024 - 2026 UnionTech Software Technology Co., Ltd.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
@@ -22,6 +22,8 @@ class DebPackage
 {
 public:
     using Ptr = QSharedPointer<DebPackage>;
+
+    static bool needRemoveByVersion(const QString &installed_version, const QString &conflict_version, QApt::RelationType type);
 
     explicit DebPackage(const QString &debFilePath);
     ~DebPackage() = default;
