@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2024 UnionTech Software Technology Co., Ltd.
+// SPDX-FileCopyrightText: 2024 - 2026 UnionTech Software Technology Co., Ltd.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
@@ -11,7 +11,7 @@
 
 namespace Deb {
 
-bool needRemoveByVersion(const QString &installed_version, const QString &conflict_version, QApt::RelationType type)
+bool DebPackage::needRemoveByVersion(const QString &installed_version, const QString &conflict_version, QApt::RelationType type)
 {
     // 如果版本条件为空，则需要移除
     if (conflict_version.isEmpty()) {
@@ -123,20 +123,9 @@ void DebPackage::setMarkedPackages(const QStringList &installDepends)
     // must restore changes, not install now
     backend->undo();
 
-    /* In the dependency check of the PacakgesManager, the dependency satisfaction of
-       the breaks/conflicts package has been detected, but only the packages that
-       will be installed have been marked.
-       Mark the breaks/conflicts package for uninstalling.
-    */
-    const QList<QApt::DependencyItem> selfRemovePackages = m_debFilePtr->breaks() + m_debFilePtr->conflicts();
-    for (const QApt::DependencyItem &item : selfRemovePackages) {
-        for (const QApt::DependencyInfo &info : item) {
-            QApt::Package *package = backend->package(info.packageName());
-            if (package && package->isInstalled() && needRemoveByVersion(package->installedVersion(), info.packageVersion(), info.relationType())) {
-                m_removePackages << package->name();
-            }
-        }
-    }
+    // Do not add this deb's own Conflicts/Breaks to the resolver removal plan.
+    // They are control relationships handled by dpkg, not collateral removals;
+    // adding them made the keep/uninstall dialog appear for hard conflicts.
 }
 
 QStringList DebPackage::removePackages() const

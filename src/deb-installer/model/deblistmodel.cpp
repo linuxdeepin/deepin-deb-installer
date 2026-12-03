@@ -7,6 +7,7 @@
 #include "manager/PackageDependsStatus.h"
 #include "packageanalyzer.h"
 #include "utils/qaptkeepmodecompat.h"
+#include "utils/deb_package.h"
 #include "view/pages/AptConfigMessage.h"
 #include "view/pages/settingdialog.h"
 #include "utils/utils.h"
@@ -129,7 +130,7 @@ const QString DebListModel::workerErrorString(const int errorCode, const QString
     case DebListModel::ErrorCode::ApplocationProhibit:
         return QApplication::translate("DebListModel", "The administrator has set policies to prevent installation of this package");
     case DebListModel::KeepModeFailed:
-        return QApplication::translate("DebListModel", "无法保留软件并安装");
+        return QApplication::translate("DebListModel", "Unable to keep installed packages and install");
     default:
         break;
     }
@@ -290,6 +291,7 @@ bool DebListModel::checkKeepModeForAll()
             ok = false;
             break;
         }
+
     }
 
     QaptKeepModeCompat::setKeepMode(backend, false);
@@ -928,7 +930,7 @@ void DebListModel::installDebs()
     if (QaptKeepModeCompat::keepMode(backend) && QaptKeepModeCompat::keepModeFailed(backend)) {
         refreshOperatingPackageStatus(Failed);
         m_packageFailCode.insert(m_operatingPackageMd5, KeepModeFailed);
-        m_packageFailReason.insert(m_operatingPackageMd5, tr("无法保留软件并安装"));
+        m_packageFailReason.insert(m_operatingPackageMd5, tr("Unable to keep installed packages and install"));
         emit signalAppendOutputInfo(tr("Keep mode failed: no zero-removal plan"));
         m_keepAbort = true;      // 批量下终止剩余包，避免部分安装继续扩大
         bumpInstallIndex();

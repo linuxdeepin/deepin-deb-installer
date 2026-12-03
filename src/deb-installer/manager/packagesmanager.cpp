@@ -1032,6 +1032,29 @@ PackageDependsStatus PackagesManager::getPackageDependsStatus(const int index)
         return dependsStatus;
     }
 
+    // deb 自身 Conflicts/Breaks 指向已安装包时，直接判为依赖不满足。
+    // 这类包属于硬冲突，不应进入保留/卸载三选一，也不应等到 installFile
+    // 阶段才由 dpkg 处理。
+    if (Backend *backend = PackageAnalyzer::instance().backendPtr()) {
+        const QList<QApt::DependencyItem> conflictItems = debFile.breaks() + debFile.conflicts();
+        for (const QApt::DependencyItem &item : conflictItems) {
+            for (const QApt::DependencyInfo &info : item) {
+                QApt::Package *conflictPackage = backend->package(info.packageName());
+                if (conflictPackage && conflictPackage->isInstalled()
+                    && Deb::DebPackage::needRemoveByVersion(conflictPackage->installedVersion(),
+                                                            info.packageVersion(),
+                                                            info.relationType())) {
+                    dependsStatus.status = DebListModel::DependsBreak;
+                    dependsStatus.package = conflictPackage->name();
+                    m_packageMd5DependsStatus.insert(currentPackageMd5, dependsStatus);
+                    qWarning() << "PackagesManager:" << "depends break because deb conflicts with installed package"
+                               << debFile.packageName() << conflictPackage->name();
+                    return dependsStatus;
+                }
+            }
+        }
+    }
+
     // conflicts
     const ConflictResult debConflitsResult = isConflictSatisfy(architecture, debFile.conflicts(), debFile.replaces());
 
