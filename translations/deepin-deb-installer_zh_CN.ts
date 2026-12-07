@@ -247,6 +247,10 @@
         <source>Unmatched package architecture</source>
         <translation>软件包架构不匹配</translation>
     </message>
+    <message>
+        <source>Unable to keep installed packages and install</source>
+        <translation>无法保留软件并安装</translation>
+    </message>
 </context>
 <context>
     <name>FileChooseWidget</name>
@@ -311,6 +315,22 @@
         <location filename="../src/deb-installer/view/pages/multipleinstallpage.cpp" line="571"/>
         <source>Installing dependencies: %1</source>
         <translation>正在安装依赖：%1</translation>
+    </message>
+    <message>
+        <source>%1 package(s)</source>
+        <translation>%1 个软件包</translation>
+    </message>
+    <message>
+        <source>Unable to keep installed packages and install</source>
+        <translation>无法保留软件并安装</translation>
+    </message>
+    <message>
+        <source>The installation has been terminated; no packages were installed or removed.</source>
+        <translation>安装已终止，未执行安装或卸载。</translation>
+    </message>
+    <message>
+        <source>Back to Installation</source>
+        <translation>返回安装页</translation>
     </message>
 </context>
 <context>
@@ -645,4 +665,41 @@ The system or other applications may not work properly</source>
         <translation>软件包安装器用于帮助用户安装和卸载本地软件，支持批量安装。</translation>
     </message>
 </context>
+  <context>
+    <name>RemovePackagesDialog</name>
+    <message>
+        <source>Remove other packages?</source>
+        <translation>是否卸载其他软件？</translation>
+    </message>
+    <message>
+        <source>Installing %1 will remove %2 package(s), which may affect your system.</source>
+        <translation>本次安装 %1 计划卸载 %2 个软件包，可能影响使用。</translation>
+    </message>
+    <message>
+        <source>Show details</source>
+        <translation>查看详情</translation>
+    </message>
+    <message>
+        <source>%1  version %2  %3
+</source>
+        <translation>%1  版本 %2  %3
+</translation>
+    </message>
+    <message>
+        <source>Cancel Installation</source>
+        <translation>取消安装</translation>
+    </message>
+    <message>
+        <source>Keep and Install</source>
+        <translation>保留并安装</translation>
+    </message>
+    <message>
+        <source>Uninstall and Install</source>
+        <translation>卸载并安装</translation>
+    </message>
+    <message>
+        <source>The package management component on this system does not support keeping installed packages.</source>
+        <translation>当前系统的包管理组件不支持保留安装</translation>
+    </message>
+  </context>
 </TS>
