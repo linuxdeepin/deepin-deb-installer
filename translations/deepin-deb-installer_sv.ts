@@ -100,14 +100,14 @@
     <message>
         <location filename="../src/deb-installer/view/pages/debinstaller.cpp" line="955"/>
         <source>%1 does not exist, please reselect</source>
-        <translation>%1 finns inte. Välj igen.</translation>
+        <translation>%1 finns inte. Välj igen</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/pages/debinstaller.cpp" line="483"/>
         <location filename="../src/deb-installer/view/pages/debinstaller.cpp" line="963"/>
         <location filename="../src/deb-installer/view/pages/debinstaller.cpp" line="1119"/>
         <source>Bulk Install</source>
-        <translation>Bulk installation</translation>
+        <translation>Massinstallation</translation>
     </message>
 </context>
 <context>
@@ -116,19 +116,19 @@
         <location filename="../src/deb-installer/model/deblistmodel.cpp" line="113"/>
         <location filename="../src/deb-installer/model/deblistmodel.cpp" line="136"/>
         <source>Installation failed, please check your network connection</source>
-        <translation>Installationen misslyckades, var god kontrollera din internetuppkoppling</translation>
+        <translation>Installationen misslyckades. Kontrollera nätverksanslutningen</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/model/deblistmodel.cpp" line="117"/>
         <source>Installation failed, please check for updates in Control Center</source>
-        <translation>Installationen misslyckades. Kontrollera uppdateringar i Kontrollcenter.</translation>
+        <translation>Installationen misslyckades. Kontrollera uppdateringar i Kontrollcenter</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/model/deblistmodel.cpp" line="120"/>
         <location filename="../src/deb-installer/model/deblistmodel.cpp" line="126"/>
         <location filename="../src/deb-installer/model/deblistmodel.cpp" line="142"/>
         <source>Installation failed, insufficient disk space</source>
-        <translation>Installationen misslyckades, otillräckligt diskutrymme</translation>
+        <translation>Installationen misslyckades eftersom det inte finns tillräckligt med diskutrymme</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/model/deblistmodel.cpp" line="148"/>
@@ -142,7 +142,7 @@
         <location filename="../src/deb-installer/model/deblistmodel.cpp" line="963"/>
         <location filename="../src/deb-installer/model/deblistmodel.cpp" line="2022"/>
         <source>The administrator has set policies to prevent installation of this package</source>
-        <translation>Administratören har angett policyer som hindrar installation av detta paket</translation>
+        <translation>Administratören har ställt in regler som hindrar installation av det här paketet</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/model/deblistmodel.cpp" line="168"/>
@@ -152,7 +152,7 @@
     <message>
         <location filename="../src/deb-installer/model/deblistmodel.cpp" line="981"/>
         <source>Failed to install %1</source>
-        <translation>Misslyckades med att installera %1</translation>
+        <translation>Det gick inte att installera %1</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/model/deblistmodel.cpp" line="1337"/>
@@ -192,7 +192,7 @@
     <message>
         <location filename="../src/deb-installer/model/deblistmodel.cpp" line="956"/>
         <source>Broken dependencies, try installing the app in compatibility mode</source>
-        <translation>Trasiga beroenden. Försök installera appen i kompatibilitetsläge.</translation>
+        <translation>Det finns olösta beroenden. Försök installera programmet i kompatibilitetsläge</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/model/deblistmodel.cpp" line="959"/>
@@ -207,7 +207,7 @@
     <message>
         <location filename="../src/deb-installer/model/deblistmodel.cpp" line="1288"/>
         <source>Failed to install %1: no valid digital signature</source>
-        <translation>Misslyckades med att installera %1: ingen giltig digital signatur</translation>
+        <translation>Det gick inte att installera %1: paketet saknar en giltig digital signatur</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/model/deblistmodel.cpp" line="1438"/>
@@ -252,7 +252,7 @@
     <message>
         <location filename="../src/deb-installer/model/deblistmodel.cpp" line="912"/>
         <source>Unmatched package architecture</source>
-        <translation>Omatchad paketarkitektur</translation>
+        <translation>Paketarkitekturen är inte kompatibel</translation>
     </message>
 </context>
 <context>
@@ -302,7 +302,7 @@
     <message>
         <location filename="../src/deb-installer/view/pages/multipleinstallpage.cpp" line="545"/>
         <source>Install %1 will remove: </source>
-        <translation>Installationen av %1 kommer att ta bort: </translation>
+        <translation>Installationen av %1 tar bort: </translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/pages/multipleinstallpage.cpp" line="563"/>
@@ -340,7 +340,7 @@
     <message>
         <location filename="../src/deb-installer/view/widgets/packageselectitem.cpp" line="102"/>
         <source>Unmatched package architecture</source>
-        <translation>Omatchad paketarkitektur</translation>
+        <translation>Paketarkitekturen är inte kompatibel</translation>
     </message>
 </context>
 <context>
@@ -397,7 +397,7 @@
     <message>
         <location filename="../src/deb-installer/model/packageslistdelegate.cpp" line="277"/>
         <source>Broken dependencies</source>
-        <translation>Trasiga beroenden</translation>
+        <translation>Felaktiga beroenden</translation>
     </message>
 </context>
 <context>
@@ -429,7 +429,7 @@
     <message>
         <location filename="../src/deb-installer/view/pages/setting_translation.cpp" line="10"/>
         <source>Check digital signatures if the developer mode is enabled</source>
-        <translation>Kontrollera digitala signaturer om utvecklarläget är aktiverat</translation>
+        <translation>Kontrollera digitala signaturer när utvecklarläget är aktiverat</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/widgets/error_notify_dialog_helper.cpp" line="47"/>
@@ -452,7 +452,7 @@
         <location filename="../src/deb-installer/model/deblistmodel.cpp" line="1334"/>
         <location filename="../src/deb-installer/view/widgets/error_notify_dialog_helper.cpp" line="49"/>
         <source>This package does not have a valid digital signature and has been blocked from installing/running. Go to Security Center &gt; Tools &gt; App Security to change the settings.</source>
-        <translation>Detta paket saknar en giltig digital signatur och har blockerats från installation och körning. Gå till Säkerhetscenter &gt; Verktyg &gt; Appsäkerhet för att ändra inställningarna.</translation>
+        <translation>Paketet saknar en giltig digital signatur och har blockerats från installation och körning. Gå till Säkerhetscenter &gt; Verktyg &gt; Programsäkerhet om du vill ändra inställningarna.</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/model/packageslistdelegate.cpp" line="290"/>
@@ -462,7 +462,7 @@
     <message>
         <location filename="../src/deb-installer/uab/uab_package.cpp" line="54"/>
         <source>The system has not installed Linglong environment, please install it first</source>
-        <translation>Systemet har inte Linglong-miljön installerad. Installera den först.</translation>
+        <translation>Linglong-miljön är inte installerad på systemet. Installera den först</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/pages/settingdialog.cpp" line="87"/>
@@ -472,7 +472,7 @@
     <message>
         <location filename="../src/deb-installer/view/pages/settingdialog.cpp" line="92"/>
         <source>To install unsigned apps, go to %1, and select the app types that can be installed.</source>
-        <translation>Om du vill installera osignerade appar går du till %1 och väljer vilka typer av appar som får installeras.</translation>
+        <translation>Om du vill installera osignerade program går du till %1 och väljer vilka programtyper som får installeras.</translation>
     </message>
 </context>
 <context>
@@ -504,7 +504,7 @@
     <message>
         <location filename="../src/deb-installer/view/pages/singleinstallpage.cpp" line="955"/>
         <source>%1 was successfully installed to compatibility mode</source>
-        <translation>%1 installerades utan fel i kompatibilitetsläget</translation>
+        <translation>%1 har installerats i kompatibilitetsläge</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/pages/singleinstallpage.cpp" line="1236"/>
@@ -528,7 +528,7 @@
         <location filename="../src/deb-installer/view/pages/singleinstallpage.cpp" line="126"/>
         <location filename="../src/deb-installer/view/pages/singleinstallpage.cpp" line="1275"/>
         <source>Compatible Mode Install</source>
-        <translation>Installera i kompatibilitetsläge</translation>
+        <translation>Installation i kompatibilitetsläge</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/pages/singleinstallpage.cpp" line="1354"/>
@@ -538,7 +538,7 @@
     <message>
         <location filename="../src/deb-installer/view/pages/singleinstallpage.cpp" line="1536"/>
         <source>Failed to install %1</source>
-        <translation>Misslyckades med att installera %1</translation>
+        <translation>Det gick inte att installera %1</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/pages/singleinstallpage.cpp" line="242"/>
@@ -581,13 +581,13 @@
     <message>
         <location filename="../src/deb-installer/view/pages/singleinstallpage.cpp" line="537"/>
         <source>If this software is an older version (already adapted for a legacy system version), you can try installing it in compatibility mode.</source>
-        <translation>Om programvaran är en äldre version (redan anpassad för en äldre systemversion) kan du försöka installera den i kompatibilitetsläge.</translation>
+        <translation>Om det här är en äldre version av programmet, som redan har anpassats för en äldre systemversion, kan du prova att installera den i kompatibilitetsläge.</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/pages/singleinstallpage.cpp" line="538"/>
         <location filename="../src/deb-installer/view/pages/singleinstallpage.cpp" line="562"/>
         <source>UOS V25 Compatibility Mode is a feature that allows you to continue using V20 version applications on the V25 system. It creates a compatibility environment for you, enabling software that originally could only run on the V20 system to work properly on the V25 system as well.</source>
-        <translation>Kompatibilitetsläget UOS V25 är en funktion som låter dig fortsätta använda program för V20-versionen på V25-systemet. Den skapar en kompatibilitetsmiljö så att programvara som ursprungligen bara kunde köras på V20-systemet även fungerar korrekt på V25-systemet.</translation>
+        <translation>Kompatibilitetsläget i UOS V25 gör att du kan fortsätta använda program för V20 på V25-systemet. Funktionen skapar en kompatibilitetsmiljö där program som ursprungligen bara kunde köras på V20 även fungerar på V25.</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/pages/singleinstallpage.cpp" line="550"/>
@@ -607,12 +607,12 @@
     <message>
         <location filename="../src/deb-installer/view/pages/singleinstallpage.cpp" line="996"/>
         <source>Uninstall Failed</source>
-        <translation>Avinstallation misslyckades</translation>
+        <translation>Avinstallationen misslyckades</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/pages/singleinstallpage.cpp" line="1063"/>
         <source>Install %1 will remove: </source>
-        <translation>Installationen av %1 kommer att ta bort: </translation>
+        <translation>Installationen av %1 tar bort: </translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/pages/singleinstallpage.cpp" line="1084"/>
@@ -627,7 +627,7 @@
     <message>
         <location filename="../src/deb-installer/view/pages/singleinstallpage.cpp" line="1168"/>
         <source>Compatible Install</source>
-        <translation>Kompatibilitetsinstallation</translation>
+        <translation>Installation i kompatibilitetsläge</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/pages/singleinstallpage.cpp" line="1170"/>
@@ -651,7 +651,7 @@
     <message>
         <location filename="../src/deb-installer/view/pages/singleinstallpage.cpp" line="230"/>
         <source>Name: </source>
-        <translation>Namn:</translation>
+        <translation>Namn: </translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/pages/singleinstallpage.cpp" line="1230"/>
@@ -722,20 +722,20 @@
         <location filename="../src/deb-installer/view/pages/uninstallconfirmpage.cpp" line="143"/>
         <source>Are you sure you want to uninstall %1?
 All dependencies will also be removed</source>
-        <translation>Är du säker du vill avinstallera %1
-Alla beroenden kommer även tas bort</translation>
+        <translation>Är du säker på att du vill avinstallera %1?
+Alla beroenden tas också bort</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/pages/uninstallconfirmpage.cpp" line="145"/>
         <source>Are you sure you want to uninstall %1?
 The system or other applications may not work properly</source>
         <translation>Är du säker på att du vill avinstallera %1?
-Systemet eller andra program kanske inte fungerar korrekt</translation>
+Systemet eller andra program kanske inte fungerar som de ska</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/pages/uninstallconfirmpage.cpp" line="140"/>
         <source>Are you sure you want to uninstall %1 from compatibility mode? All dependencies will also be removed</source>
-        <translation>Är du säker på att du vill avinstallera %1 från kompatibilitetsläget? Alla beroenden kommer också att tas bort</translation>
+        <translation>Är du säker på att du vill avinstallera %1 i kompatibilitetsläge? Alla beroenden tas också bort</translation>
     </message>
 </context>
 <context>
@@ -757,7 +757,7 @@ Systemet eller andra program kanske inte fungerar korrekt</translation>
     <message>
         <location filename="../src/deb-installer/main.cpp" line="50"/>
         <source>Package Installer helps users install and remove local packages, and supports bulk installation.</source>
-        <translation>Paketinstalleraren hjälper användare att installera och ta bort lokala paket och stöder gruppinstallation.</translation>
+        <translation>Paketinstalleraren hjälper dig att installera och ta bort lokala paket och har stöd för massinstallation.</translation>
     </message>
 </context>
 </TS>
