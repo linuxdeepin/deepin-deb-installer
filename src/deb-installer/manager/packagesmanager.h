@@ -238,6 +238,13 @@ signals:
      * @param breakPackages
      */
     void signalMultDependPackages(DependsPair dependPackages, bool installWineDepends);
+
+    /**
+     * @brief signalRecommendsInfo 推荐包信息信号
+     * @param recommendsList 推荐包包名列表
+     * @param visible 是否显示推荐包复选框
+     */
+    void signalRecommendsInfo(const QStringList &recommendsList, bool visible);
     //// 后端状态相关函数
 public:
 
@@ -304,6 +311,34 @@ public:
 
     QStringList debFileAvailableDepends(const QString &filePath);
 
+
+    /**
+     * @brief packageAvailableRecommends 获取指定包需要安装的推荐包列表
+     * @param index 下标
+     * @return 需要安装的推荐包包名列表
+     */
+    QStringList packageAvailableRecommends(const int index);
+
+    /**
+     * @brief isRecommendsVisible 判断是否应显示推荐包复选框
+     * @param index 下标
+     * @return true: 显示复选框; false: 隐藏
+     */
+    bool isRecommendsVisible(const int index);
+
+    /**
+     * @brief mergedRecommendsList 获取所有包的推荐包合并去重列表（多包安装用）
+     * @return 合并去重后的推荐包包名列表
+     */
+    QStringList mergedRecommendsList();
+
+    /**
+     * @brief isAnyRecommendsVisible 判断多包安装时是否有任意包需要显示推荐包复选框
+     * @return true: 显示复选框; false: 隐藏
+     */
+    bool isAnyRecommendsVisible();
+
+    QStringList debFileAvailableRecommends(const QString &filePath);
     /**
      * @brief getPackageDependsStatus 获取指定包的依赖的状态
      * @param index 下标
@@ -701,8 +736,6 @@ private:
 
     QMap<QString, DependencyInfo> m_dependsInfo; //所有依赖的信息
 
-    DependGraph m_dependGraph; //依赖关系图计算器
-
     /**
      * @brief m_debProvidesMap 待安装 deb 文件提供的虚包映射（一对多）
      *
@@ -718,6 +751,15 @@ private:
      * 是否满足，找到任一匹配即返回 ok。
      */
     QHash<QString, QSet<QString>> m_debProvidesMap;
+
+    DependGraph m_dependGraph; //依赖关系图计算器
+
+    /**
+     * @brief m_recommendsPackages 推荐包缓存
+     * QByteArray: 包的 MD5
+     * QStringList: 需要安装的推荐包包名列表
+     */
+    QMap<QByteArray, QStringList> m_recommendsPackages;
 
     /**
      * @brief m_batchPackageNames 当前批次待安装的所有 deb 包名集合

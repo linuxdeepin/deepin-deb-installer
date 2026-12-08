@@ -27,6 +27,7 @@
 #include <QtConcurrent>
 
 #include <QApt/Backend>
+#include <QApt/Config>
 #include <QApt/Package>
 
 using namespace QApt;
@@ -208,6 +209,9 @@ void DebListModel::initRefreshPageConnecions()
 
     //显示单包依赖关系
     connect(m_packagesManager, &PackagesManager::signalSingleDependPackages, this, &DebListModel::signalSingleDependPackages);
+
+    //转发推荐包信息信号
+    connect(m_packagesManager, &PackagesManager::signalRecommendsInfo, this, &DebListModel::signalRecommendsInfo);
 
     //显示批量包依赖关系
     connect(m_packagesManager, &PackagesManager::signalMultDependPackages, this, &DebListModel::signalMultDependPackages);
@@ -840,7 +844,8 @@ void DebListModel::slotDependsInstallTransactionFinished()//依赖安装关系�
         // 状态；这里先确认本包依赖是否真的满足，满足则换 dpkg 路径安装目标包，
         // 每个包最多回退一次。
         // 该回退只适用于保留模式；非 keep 的“卸载并安装”仍然保持原有失败处理。
-        if (keepMode && m_workerStatus == WorkerProcessing
+        // 推荐包与依赖在同一事务中安装时不应触发 keep 模式回退，否则会跳过用户勾选的推荐包
+        if (keepMode && !m_recommendsInTransaction && m_workerStatus == WorkerProcessing
                 && !m_dependsFallbackTried.contains(m_operatingPackageMd5)) {
             m_dependsFallbackTried.insert(m_operatingPackageMd5);
 
@@ -867,6 +872,51 @@ void DebListModel::slotDependsInstallTransactionFinished()//依赖安装关系�
     } else {
         // 安装依赖前已对此包进行黑名单及验签校验，无需二次验证
         installNextDeb();                                                       //依赖安装成功，开始安装这个包
+    }
+}
+
+void DebListModel::slotRecommendsInstallTransactionFinished()
+{
+    // 防止信号重复触发导致跳包
+    if (m_recommendsInstalled)
+        return;
+    m_recommendsInstalled = true;
+
+    // AuthError 在 slotTransactionErrorOccurred 中会将 m_workerStatus 置为 WorkerPrepare 并返回，
+    // 此时 finished 信号仍会触发本槽，但 exitStatus 未被设置（默认 0=成功），
+    // 会导致误判为成功并继续 installNextDeb()。此处直接返回，避免重复处理。
+    if (m_workerStatus != WorkerProcessing) {
+        qWarning() << "Recommends transaction finished but worker not processing, likely AuthError, skip";
+        return;
+    }
+
+    Transaction *transaction = qobject_cast<Transaction *>(sender());
+    if (!transaction)
+        return;
+
+    const auto transExitStatus = transaction->exitStatus();
+
+    if (transExitStatus) {
+        // 推荐包安装失败，记录错误原因和错误代码，不安装主包
+        qWarning() << transaction->error() << transaction->errorDetails() << transaction->errorString();
+        m_packageFailCode[m_operatingPackageMd5] = transaction->error();
+        m_packageFailReason[m_operatingPackageMd5] = transaction->errorString();
+        refreshOperatingPackageStatus(Failed);
+        emit signalAppendOutputInfo(transaction->errorString());
+    }
+
+    if (!m_currentTransaction.isNull()) {
+        m_currentTransaction->deleteLater();
+        m_currentTransaction = nullptr;
+    }
+    transaction = nullptr;
+
+    if (transExitStatus) {
+        // 推荐包安装失败，不安装主包，直接安装下一个包
+        bumpInstallIndex();
+    } else {
+        // 推荐包安装成功，继续安装主包
+        installNextDeb();
     }
 }
 
@@ -902,15 +952,31 @@ void DebListModel::checkBoxStatus()
     }
 }
 
+void DebListModel::setInstallRecommends(bool enabled)
+{
+    m_installRecommends = enabled;
+}
+
 void DebListModel::installDebs()
 {
     DebFile deb(m_packagesManager->package(m_operatingIndex)) ;
     if (!deb.isValid())
         return;
     qInfo() << QString("Prepare to install %1, ver: %2, arch: %3").arg(deb.packageName()).arg(deb.version()).arg(deb.architecture());
-
     Q_ASSERT_X(m_workerStatus == WorkerProcessing, Q_FUNC_INFO, "installer status error");
     Q_ASSERT_X(m_currentTransaction.isNull(), Q_FUNC_INFO, "previous transaction not finished");
+
+    // 每个新包安装前重置推荐包事务标志，防止上一包的残留状态影响当前包
+    m_recommendsInstalled = false;
+    m_recommendsInTransaction = false;
+
+    // 全局配置 APT::Install-Recommends=false 时强制关闭推荐包安装（UI 隐藏之外的兜底）
+    {
+        Backend *cfgBackend = PackageAnalyzer::instance().backendPtr();
+        if (cfgBackend && !cfgBackend->config()->readEntry("APT::Install-Recommends", true))
+            m_installRecommends = false;
+    }
+
     //在判断dpkg启动之前就发送开始安装的信号，并在安装信息中输出 dpkg正在运行的信息。
     emit signalStartInstall();
 
@@ -978,6 +1044,16 @@ void DebListModel::installDebs()
             }
             backend->markPackageForInstall(p);                          //开始安装依赖包
         }
+        // 推荐包：依赖需要下载时，推荐包加入同一事务安装
+        if (m_installRecommends) {
+            const QStringList availableRecommends = m_packagesManager->packageAvailableRecommends(m_operatingIndex);
+            if (!availableRecommends.isEmpty()) {
+                qInfo() << QString("Prepare install package: %1 , install recommends: ").arg(deb.packageName()) << availableRecommends;
+                for (auto const &p : availableRecommends)
+                    backend->markPackageForInstall(p);
+                m_recommendsInTransaction = true;
+            }
+        }
         // 打印待安装的软件包信息
         printDependsChanges();
 
@@ -994,12 +1070,30 @@ void DebListModel::installDebs()
             QTimer::singleShot(1000 * 1, this, &DebListModel::installNextDeb);
             return;
         }
-        transaction = backend->installFile(deb);//触发Qapt授权框和安装线程
-        if (!transaction)
-            return;
-        // 进度变化和结束过程处理
-        connect(transaction, &Transaction::progressChanged, this, &DebListModel::signalTransactionProgressChanged);
-        connect(transaction, &Transaction::finished, this, &DebListModel::slotTransactionFinished);
+        // 推荐包：依赖已满足时，若有可安装的推荐包，通过新事务先安装推荐包
+        bool recommendsTransaction = false;
+        if (m_installRecommends) {
+            const QStringList availableRecommends = m_packagesManager->packageAvailableRecommends(m_operatingIndex);
+            if (!availableRecommends.isEmpty()) {
+                qInfo() << QString("Prepare install package: %1 , install recommends: ").arg(deb.packageName()) << availableRecommends;
+                for (auto const &p : availableRecommends)
+                    backend->markPackageForInstall(p);
+                printDependsChanges();
+                transaction = backend->commitChanges();
+                if (!transaction)
+                    return;
+                connect(transaction, &Transaction::finished, this, &DebListModel::slotRecommendsInstallTransactionFinished);
+                recommendsTransaction = true;
+            }
+        }
+        if (!recommendsTransaction) {
+            transaction = backend->installFile(deb);//触发Qapt授权框和安装线程
+            if (!transaction)
+                return;
+            // 进度变化和结束过程处理
+            connect(transaction, &Transaction::progressChanged, this, &DebListModel::signalTransactionProgressChanged);
+            connect(transaction, &Transaction::finished, this, &DebListModel::slotTransactionFinished);
+        }
     }
 
     // NOTE: DO NOT remove this.
