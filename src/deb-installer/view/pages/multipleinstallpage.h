@@ -21,6 +21,7 @@
 class PackagesListView;
 class DebListModel;
 class WorkerProgress;
+class RecommendsInfoWidget;
 class MultipleInstallPage : public QWidget
 {
     Q_OBJECT
@@ -212,6 +213,7 @@ private:
     DCommandLinkButton *m_tipsLabel = nullptr; //依赖安装提示按钮
     DSpinner *m_dSpinner = nullptr; //依赖安装动画
 
+    RecommendsInfoWidget *m_recommendsWidget = nullptr; //推荐包安装控件
     int m_index             = -1;                                   //当前添加的index
     bool m_upDown           = true;                                 //展开收缩的标识
 };

@@ -29,6 +29,7 @@
 
 class DebListModel;
 class WorkerProgress;
+class RecommendsInfoWidget;
 class SingleInstallPage : public QWidget
 {
     Q_OBJECT
@@ -247,12 +248,24 @@ private slots:
      */
     void slotDependPackages(DependsPair dependPackages, bool installWineDepends);
 
+    /**
+     * @brief slotRecommendsInfo 推荐包信息显示
+     * @param recommendsList 推荐包包名列表
+     * @param visible 是否显示推荐包控件
+     */
+    void slotRecommendsInfo(const QStringList &recommendsList, bool visible);
+
 private:
     /**
      * @brief confirmRemovePackages 有卸载计划时弹窗，并按用户选择设置 keep 模式
      * @return false 表示用户取消安装
      */
     bool confirmRemovePackages();
+
+    /**
+     * @brief updateRecommendsBlockVisibility 根据包状态和推荐包列表更新推荐包区块及描述区高度
+     */
+    void updateRecommendsBlockVisibility();
 
     Operate m_operate = Unknown; //当前的操作
     bool m_workerStarted = false; //安装是否开始
@@ -299,6 +312,9 @@ private:
     int dependAuthStatu = -1; //存储依赖授权状态
 
     bool resetButtonFocus = true; // 展示包信息前，复位焦点状态，切换后第一次显示有效
+    RecommendsInfoWidget *m_recommendsWidget = nullptr; //推荐包安装控件
+    bool m_recommendsVisible = false; //推荐包区块是否可见
+    bool m_recommendsAllowed = true; //当前包状态是否允许显示推荐包区块
     bool m_showRemovePackages = false;  // current package need show remove packages
 };
 

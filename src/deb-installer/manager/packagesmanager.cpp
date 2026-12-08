@@ -20,6 +20,7 @@
 #include <QSet>
 #include <QDir>
 #include <QFileInfo>
+#include <QApt/Config>
 #include <QtConcurrent>
 
 #include <fstream>
@@ -957,10 +958,12 @@ void PackagesManager::slotDealDependResult(int iAuthRes, int iIndex, const QStri
             getPackageDependsStatus(iIndex);
             if (!m_dependsPackages.isEmpty()) {
                 qInfo() << m_dependsPackages.size() << m_dependsPackages.value(m_currentPkgMd5).second.size();
-                if (1 == m_preparedPackages.size())
+                if (1 == m_preparedPackages.size()) {
                     emit signalSingleDependPackages(m_dependsPackages.value(m_currentPkgMd5), false);
-                else if (m_preparedPackages.size() > 1)
+                    emit signalRecommendsInfo(packageAvailableRecommends(0), isRecommendsVisible(0));
+                } else if (m_preparedPackages.size() > 1) {
                     installWineDepends = false;
+                }
             }
         }
         emit signalEnableCloseButton(true);
@@ -1286,6 +1289,145 @@ QStringList PackagesManager::debFileAvailableDepends(const QString &filePath)
     // TODO: check upgrade from conflicts
     return choose_set.toList();
 }
+QStringList PackagesManager::packageAvailableRecommends(const int index)
+{
+    const auto &md5 = m_packageMd5[index];
+    if (!m_recommendsPackages.contains(md5)) {
+        m_recommendsPackages.insert(md5, debFileAvailableRecommends(m_preparedPackages[index]));
+    }
+    return m_recommendsPackages.value(md5);
+}
+QStringList PackagesManager::debFileAvailableRecommends(const QString &filePath)
+{
+    DebFile debFile(filePath);
+    if (!debFile.isValid())
+        return QStringList();
+
+    QStringList result;
+    QSet<QString> seen;
+    const QString debArch = debFile.architecture();
+    const QString debName = debFile.packageName();
+    const auto &recommends = debFile.recommends();
+
+    // Depends 中已覆盖的包会随主包安装，不应再计入推荐清单
+    QSet<QString> dependsPackages;
+    for (const auto &dependList : debFile.depends()) {
+        for (const auto &info : dependList)
+            dependsPackages.insert(info.packageName());
+    }
+
+    qInfo() << "[Recommends]" << debName << debArch << debFile.version();
+
+    // 辅助：检查包名是否出现在 DependencyItem 列表中
+    static auto containsPkg = [](const QString &name, const QList<DependencyItem> &items) -> bool {
+        return std::any_of(items.begin(), items.end(), [&name](const DependencyItem &item) {
+            return std::any_of(item.begin(), item.end(),
+                               [&name](const DependencyInfo &info) { return info.packageName() == name; });
+        });
+    };
+
+    // 主包的 conflicts/breaks，用于反向冲突检查
+    const auto &debConflicts = debFile.conflicts();
+    const auto &debBreaks = debFile.breaks();
+
+    // 独立解析推荐包，不复用 packageCandidateChoose()，避免污染硬依赖状态
+    // 每个 or-group 只选第一个可满足的候选包（参考 packageCandidateChoose 的 first-satisfiable 模式）
+    for (const auto &candidateList : recommends) {
+        for (const auto &info : candidateList) {
+            // Depends 已覆盖该候选，安装主包时会一并安装，整组视为已满足
+            if (dependsPackages.contains(info.packageName()))
+                break;
+
+            Package *package = packageWithArch(info.packageName(), debArch, info.multiArchAnnotation());
+            if (!package)
+                continue;  // 仓库中不存在，尝试 or-group 中的下一个候选
+
+            // or-group 内已有候选安装且满足版本约束时，整组视为已满足，不再提示安装其他候选
+            const QString installedVersion = package->installedVersion();
+            if (!installedVersion.isEmpty()) {
+                if (info.packageVersion().isEmpty()
+                    || dependencyVersionMatch(Package::compareVersion(installedVersion, info.packageVersion()),
+                                              info.relationType())) {
+                    break;
+                }
+                // 已安装但版本不满足，继续尝试组内其他候选
+                continue;
+            }
+
+            // 版本约束校验：仓库版本需满足推荐包声明的版本约束
+            if (!info.packageVersion().isEmpty()) {
+                const int cmp = Package::compareVersion(package->version(), info.packageVersion());
+                if (!dependencyVersionMatch(cmp, info.relationType()))
+                    continue;
+            }
+
+            // 双向冲突检查：
+            // 1) 推荐包的 conflicts/breaks 中是否包含主包
+            if (containsPkg(debName, package->conflicts()) ||
+                containsPkg(debName, package->breaks()))
+                continue;
+            // 2) 主包的 conflicts/breaks 中是否包含推荐包
+            if (containsPkg(package->name(), debConflicts) ||
+                containsPkg(package->name(), debBreaks))
+                continue;
+            // 3) 推荐包自身 conflicts/replaces 与已安装包的冲突校验
+            //    isConflictSatisfy 内部先检查 isInstalledConflict，再检查自身 conflicts/replaces
+            if (!isConflictSatisfy(package->architecture(), package).is_ok())
+                continue;
+
+            const QString choosedName = package->name() + resolvMultiArchAnnotation(QString(), package->architecture());
+            if (seen.contains(choosedName))
+                break;  // or-group 已由先前组选中同一包，视为已满足
+
+            seen.insert(choosedName);
+            result << choosedName;
+            break;  // or-group 选中第一个可满足的候选后，跳到下一组
+        }
+    }
+
+    return result;
+}
+
+
+bool PackagesManager::isRecommendsVisible(const int index)
+{
+    // 全局配置 APT::Install-Recommends=false 时隐藏推荐包复选框
+    Backend *backend = PackageAnalyzer::instance().backendPtr();
+    if (!backend) {
+        qWarning() << "libqapt backend loading error";
+        return false;
+    }
+    // 读取全局 apt 配置，若配置为 false 则不显示推荐包复选框
+    // 注意：APT::Install-Recommends 是只读的，仅通过 readEntry 读取，不修改 apt 安装参数
+    bool installRecommends = backend->config()->readEntry("APT::Install-Recommends", true);
+    if (!installRecommends)
+        return false;
+
+    // 没有可安装的推荐包时不显示复选框
+    return !packageAvailableRecommends(index).isEmpty();
+}
+
+QStringList PackagesManager::mergedRecommendsList()
+{
+    QStringList merged;
+    for (int i = 0; i < m_preparedPackages.size(); ++i) {
+        const auto &list = packageAvailableRecommends(i);
+        for (const auto &pkg : list) {
+            if (!merged.contains(pkg))
+                merged.append(pkg);
+        }
+    }
+    return merged;
+}
+
+bool PackagesManager::isAnyRecommendsVisible()
+{
+    for (int i = 0; i < m_preparedPackages.size(); ++i) {
+        if (isRecommendsVisible(i))
+            return true;
+    }
+    return false;
+}
 
 void PackagesManager::packageCandidateChoose(QSet<QString> &choosed_set, const QString &debArch,
                                              const QList<DependencyItem> &dependsList, const QString &levelInfo)
@@ -1552,6 +1694,7 @@ void PackagesManager::reset()
     //reloadCache必须要加
     PackageAnalyzer::instance().backendPtr()->reloadCache();
     m_dependsPackages.clear();
+    m_recommendsPackages.clear();
 }
 
 void PackagesManager::resetPackageDependsStatus(const int index, bool reload)
@@ -1559,6 +1702,8 @@ void PackagesManager::resetPackageDependsStatus(const int index, bool reload)
     // 查看此包是否已经存储依赖状态。
     //提前获取package 的md5
     auto currentPackageMd5 = m_packageMd5[index];
+    // 推荐包缓存必须在所有早期返回之前清理，否则换包时可能残留上一次的推荐包清单
+    m_recommendsPackages.remove(currentPackageMd5);
     // keep 模式切换后需要强制重新标记，否则 refreshPackageMarkedInfo 会复用
     // 检测阶段（非 keep 模式）算出的移除清单。
     // 普通模式下，普通缓存保持原行为；只有缓存来自 keep 模式时才需要失效。
@@ -1641,8 +1786,10 @@ void PackagesManager::removePackage(const int index)
         if (m_packageMd5.size() != 1)
             return;
         emit signalSingleDependPackages(m_dependsPackages.value(m_packageMd5.at(0)), installWineDepends);
+        emit signalRecommendsInfo(packageAvailableRecommends(0), isRecommendsVisible(0));
     } else if (m_preparedPackages.size() >= 2) {
         emit signalRefreshMultiPage();
+        emit signalRecommendsInfo(mergedRecommendsList(), isAnyRecommendsVisible());
     } else if (0 == m_preparedPackages.size()) {
         emit signalRefreshFileChoosePage();
     }
@@ -1838,6 +1985,8 @@ void PackagesManager::appendNoThread(const QStringList &packages, int allPackage
 
         if (!m_dependsPackages.isEmpty() && 1 == m_preparedPackages.size()) //过滤掉依赖冲突的包不显示依赖关系的情况
             emit signalSingleDependPackages(m_dependsPackages.value(m_currentPkgMd5), installWineDepends);
+        if (1 == m_preparedPackages.size())
+            emit signalRecommendsInfo(packageAvailableRecommends(0), isRecommendsVisible(0));
     }
 }
 
@@ -1877,6 +2026,13 @@ void PackagesManager::slotAppendPackageFinished()
     //告诉前端，此次添加已经结束
     //向model传递 md5
     emit signalAppendFinished(m_packageMd5);
+
+    // 线程添加完成后，通知前端推荐包信息（批量添加场景）
+    if (1 == m_preparedPackages.size()) {
+        emit signalRecommendsInfo(packageAvailableRecommends(0), isRecommendsVisible(0));
+    } else if (m_preparedPackages.size() >= 2) {
+        emit signalRecommendsInfo(mergedRecommendsList(), isAnyRecommendsVisible());
+    }
 }
 
 void PackagesManager::addPackage(int validPkgCount, const QString &packagePath, const QByteArray &packageMd5Sum)
