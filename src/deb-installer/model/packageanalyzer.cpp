@@ -10,6 +10,9 @@
 #include <QApplication>
 #include <QMetaType>
 #include <QDir>
+#include <QFile>
+#include <QCryptographicHash>
+#include <QStandardPaths>
 
 #include <QApt/Backend>
 #include <QApt/DebFile>
@@ -86,15 +89,15 @@ QDateTime PackageAnalyzer::getSourcesLastModified() const
         latestModified = mainSources.lastModified();
     }
 
-    // 2. 遍历 sources.list.d 目录下的所有 .list 文件
+    // 2. 遍历 sources.list.d 目录下的所有 .list 和 .sources 文件
     QDir sourcesDir("/etc/apt/sources.list.d");
     if (sourcesDir.exists()) {
-        QFileInfoList listFiles = sourcesDir.entryInfoList(
-            QStringList() << "*.list",
+        QFileInfoList sourceFiles = sourcesDir.entryInfoList(
+            QStringList() << "*.list" << "*.sources",
             QDir::Files | QDir::NoDotAndDotDot
         );
 
-        for (const QFileInfo &file : listFiles) {
+        for (const QFileInfo &file : sourceFiles) {
             if (!latestModified.isValid() ||
                 file.lastModified() > latestModified) {
                 latestModified = file.lastModified();
@@ -114,6 +117,69 @@ QDateTime PackageAnalyzer::getCacheLastModified() const
     return QDateTime(); // 返回无效时间
 }
 
+QByteArray PackageAnalyzer::getSourcesHash() const
+{
+    QCryptographicHash hash(QCryptographicHash::Sha256);
+
+    // 1. 主源文件
+    QFile mainSources("/etc/apt/sources.list");
+    if (mainSources.exists() && mainSources.open(QIODevice::ReadOnly)) {
+        hash.addData(&mainSources);
+        mainSources.close();
+    }
+
+    // 2. sources.list.d 目录下所有 .list 和 .sources 文件
+    QDir sourcesDir("/etc/apt/sources.list.d");
+    if (sourcesDir.exists()) {
+        QFileInfoList sourceFiles = sourcesDir.entryInfoList(
+            QStringList() << "*.list" << "*.sources",
+            QDir::Files | QDir::NoDotAndDotDot
+        );
+
+        for (const QFileInfo &file : sourceFiles) {
+            QFile f(file.absoluteFilePath());
+            if (f.open(QIODevice::ReadOnly)) {
+                hash.addData(&f);
+                f.close();
+            }
+        }
+    }
+
+    return hash.result();
+}
+
+QString PackageAnalyzer::sourcesHashFilePath() const
+{
+    QString cacheDir = QStandardPaths::writableLocation(QStandardPaths::CacheLocation);
+    QDir().mkpath(cacheDir);
+    return cacheDir + "/sources.hash";
+}
+
+QByteArray PackageAnalyzer::loadStoredSourcesHash() const
+{
+    QFile file(sourcesHashFilePath());
+    if (file.exists() && file.open(QIODevice::ReadOnly)) {
+        QByteArray data = file.readAll();
+        file.close();
+        return data.trimmed();
+    }
+    return QByteArray();
+}
+
+void PackageAnalyzer::saveSourcesHash(const QByteArray &hash) const
+{
+    QSaveFile file(sourcesHashFilePath());
+    if (file.open(QIODevice::WriteOnly | QIODevice::Truncate)) {
+        file.write(hash.toHex());
+        file.commit();
+    }
+}
+
+void PackageAnalyzer::commitSourcesHash()
+{
+    saveSourcesHash(getSourcesHash());
+}
+
 bool PackageAnalyzer::shouldUpdateCache() const
 {
     // 如果缓存文件不存在，需要更新
@@ -128,7 +194,21 @@ bool PackageAnalyzer::shouldUpdateCache() const
         return false;
     }
 
-    // 核心判断：源文件的修改时间是否晚于缓存文件
+    // 优先比较源文件内容哈希：内容未变则不更新缓存
+    QByteArray currentHash = getSourcesHash();
+    QByteArray storedHash = loadStoredSourcesHash();
+    if (currentHash.toHex() == storedHash) {
+        return false;
+    }
+
+    // 内容有变化或首次运行，回退到时间戳比较
+    // 对超前时间戳做 clamp：取 min(sourcesTime, now) 防止镜像制作
+    // 导致 sources mtime 超前于系统时间时恒返回 true
+    QDateTime now = QDateTime::currentDateTime();
+    if (sourcesTime > now) {
+        sourcesTime = now;
+    }
+
     return sourcesTime > cacheTime;
 }
 

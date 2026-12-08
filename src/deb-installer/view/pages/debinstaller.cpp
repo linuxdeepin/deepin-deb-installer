@@ -948,6 +948,7 @@ void DebInstaller::slotUpdateCacheFinished()
         if (transaction->exitStatus() == QApt::ExitSuccess) {
             if (auto backend = PackageAnalyzer::instance().backendPtr())
                 backend->reloadCache();
+            PackageAnalyzer::instance().commitSourcesHash();
         }
         transaction->deleteLater();
     }

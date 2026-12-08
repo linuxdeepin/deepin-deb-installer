@@ -11,6 +11,7 @@
 #include <QDateTime>
 #include <QFileInfo>
 #include <atomic>
+#include <QSaveFile>
 
 namespace QApt {
 class Backend;
@@ -43,8 +44,11 @@ public:
     QApt::Backend *backendPtr();
 
     // 判断是否需要更新软件包缓存
-    // 基于文件时间戳比较：比较源文件和缓存文件的修改时间
+    // 基于内容哈希比较（内容未变则不更新），时间戳比较做兜底
     bool shouldUpdateCache() const;
+
+    // 在缓存更新成功后提交当前源文件哈希到持久化存储
+    void commitSourcesHash();
 
     //选择阶段
 
@@ -106,6 +110,18 @@ private:
 
     // 获取APT缓存文件的修改时间
     QDateTime getCacheLastModified() const;
+
+    // 计算所有APT源文件内容的SHA256哈希
+    QByteArray getSourcesHash() const;
+
+    // 从持久化文件加载上次缓存的源文件哈希
+    QByteArray loadStoredSourcesHash() const;
+
+    // 将当前源文件哈希原子写入持久化文件
+    void saveSourcesHash(const QByteArray &hash) const;
+
+    // 获取源文件哈希的持久化存储路径
+    QString sourcesHashFilePath() const;
 
     explicit PackageAnalyzer(QObject *parent = nullptr);
     PackageAnalyzer(const PackageAnalyzer &) = delete;
