@@ -299,6 +299,12 @@ public:
      */
     QString checkPackageValid(const QString &package_path);
 
+    /**
+     * @brief setInstallRecommends 设置是否安装推荐包
+     * @param enabled 是否安装推荐包
+     */
+    void setInstallRecommends(bool enabled);
+
 signals:
     /**
      * @brief signalLockForAuth  授权框弹出后 禁用按钮  授权框取消后，启用按钮
@@ -424,7 +430,14 @@ signals:
      * @param breakPackages
      */
     void signalMultDependPackages(DependsPair breakPackages, bool intallWineDepends);
-signals:
+
+    /**
+     * @brief signalRecommendsInfo 推荐包信息信号
+     * @param recommendsList 推荐包包名列表
+     * @param visible 是否显示推荐包复选框
+     */
+    void signalRecommendsInfo(const QStringList &recommendsList, bool visible);
+
     /**
      * @brief signalRefreshSinglePage 刷新单包安装界面的信号
      */
@@ -553,6 +566,13 @@ private slots:
      */
     void slotDependsInstallTransactionFinished();
 
+
+    /**
+     * @brief slotRecommendsInstallTransactionFinished 推荐包安装事务结束
+     * 推荐包安装成功，继续安装主包
+     * 推荐包安装失败，记录失败原因，不安装主包，安装下一个包
+     */
+    void slotRecommendsInstallTransactionFinished();
     /**
      * @brief slotUninstallFinished
      * 卸载结束槽函数
@@ -798,9 +818,14 @@ private:
 
     //所有包的操作状态Map
     QMap<QByteArray, int> m_packageOperateStatus = {};
-
     //FailCode 错误代码 ，trans返回的错误代码
     QMap<QByteArray, int> m_packageFailCode = {};
+
+    //是否安装推荐包
+    bool m_installRecommends = false;
+
+    // 推荐包事务是否已完成（防止信号重复触发导致跳包）
+    bool m_recommendsInstalled = false;
 
     //FailReason , trans返回的详细错误信息
     QMap<QByteArray, QString> m_packageFailReason = {};

@@ -7,6 +7,7 @@
 #include "model/packageanalyzer.h"
 #include "view/widgets/removepackagesdialog.h"
 #include "view/widgets/workerprogress.h"
+#include "view/widgets/recommendsinfowidget.h"
 #include "utils/qaptkeepmodecompat.h"
 #include "utils/utils.h"
 
@@ -474,6 +475,10 @@ void SingleInstallPage::initPkgDependsInfoView()
     m_showDependsView->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
     m_contentLayout->addWidget(m_showDependsButton);
     m_contentLayout->addWidget(m_showDependsView);
+
+    // 推荐包安装控件（复选框 + 提示文本），初始隐藏
+    m_recommendsWidget = new RecommendsInfoWidget(this);
+    m_contentLayout->addWidget(m_recommendsWidget);
 }
 
 void SingleInstallPage::initConnections()
@@ -501,6 +506,9 @@ void SingleInstallPage::initConnections()
     connect(m_packagesModel, &DebListModel::signalTransactionProgressChanged, this, &SingleInstallPage::slotWorkerProgressChanged);
 
     connect(m_packagesModel, &DebListModel::signalSingleDependPackages, this, &SingleInstallPage::slotDependPackages);
+
+    //推荐包信息信号
+    connect(m_packagesModel, &DebListModel::signalRecommendsInfo, this, &SingleInstallPage::slotRecommendsInfo);
 
     //安装结束
     connect(m_packagesModel, &DebListModel::signalWorkerFinished, this, &SingleInstallPage::slotWorkerFinished);
@@ -566,11 +574,14 @@ void SingleInstallPage::slotReinstall()
     m_showDependsButton->setVisible(false);
     m_progressFrame->setVisible(true);
     m_btnsFrame->setVisible(false);
+    m_recommendsWidget->setVisible(false);
 
     //重置包的工作状态
     m_operate = Reinstall;
 
     //开始安装
+    // 读取推荐包复选框状态（控件不可见时为 false）
+    m_packagesModel->setInstallRecommends(m_recommendsWidget->isChecked());
     m_packagesModel->slotInstallPackages();
 }
 
@@ -598,11 +609,14 @@ void SingleInstallPage::slotInstall()
     m_showDependsButton->setVisible(false);
     m_progressFrame->setVisible(true);
     m_btnsFrame->setVisible(false);
+    m_recommendsWidget->setVisible(false);
 
     //重置工作状态
     m_operate = Install;
 
     // 开始安装
+    // 读取推荐包复选框状态（控件不可见时为 false）
+    m_packagesModel->setInstallRecommends(m_recommendsWidget->isChecked());
     m_packagesModel->slotInstallPackages();
 }
 
@@ -664,6 +678,10 @@ void SingleInstallPage::slotUninstallCurrentPackage()
 
     //重置工作状态
     m_operate = Uninstall;
+
+    // 卸载过程中不显示安装推荐包
+    m_recommendsAllowed = false;
+    updateRecommendsBlockVisibility();
 
     //开始卸载
     m_packagesModel->slotUninstallPackage(0);
@@ -863,11 +881,33 @@ void SingleInstallPage::slotDependPackages(DependsPair dependPackages, bool inst
     m_showDependsView->setTextCursor(QTextCursor::Start);
 }
 
+void SingleInstallPage::slotRecommendsInfo(const QStringList &recommendsList, bool visible)
+{
+    m_recommendsVisible = visible;
+    m_recommendsWidget->setRecommendsInfo(recommendsList, visible);
+    updateRecommendsBlockVisibility();
+}
+
+void SingleInstallPage::updateRecommendsBlockVisibility()
+{
+    const bool show = m_recommendsVisible && m_recommendsAllowed;
+    m_recommendsWidget->setVisible(show);
+
+    // 推荐包区块可见时提示行固定占位，描述区同步让出一行，保证页面总高度不变
+    const int descHeight = show ? 40 : 60;
+    m_packageDescription->setFixedHeight(descHeight);
+    if (!m_description.isEmpty()) {
+        const QSize boundingSize(m_packageDescription->width(), descHeight);
+        m_packageDescription->setText(Utils::holdTextInRect(m_packageDescription->font(), m_description, boundingSize));
+    }
+}
+
 /**
  * @brief showPackageInfo 获取并显示deb包的信息
  */
 void SingleInstallPage::showPackageInfo()
 {
+    m_packageDescription->setFixedHeight((m_recommendsVisible && m_recommendsAllowed) ? 40 : 60);
     const QSize boundingSize = QSize(m_packageDescription->width(), m_packageDescription->height());
     QFontInfo fontinfosize = this->fontInfo(); //获取系统字体
     int fontlabelsize = fontinfosize.pixelSize();
@@ -902,6 +942,8 @@ void SingleInstallPage::showPackageInfo()
             m_confirmButton->setVisible(true);
             m_backButton->setVisible(true);
             m_infoControlButton->setVisible(false);
+            m_recommendsAllowed = false;
+            updateRecommendsBlockVisibility();
 
             if (resetButtonFocus) {
                 resetButtonFocus = false;
@@ -952,8 +994,13 @@ void SingleInstallPage::showPackageInfo()
                                      .arg(index.data(DebListModel::PackageInstalledVersionRole).toString()));
                 m_reinstallButton->setText(tr("Update", "button"));
             }
+            m_recommendsAllowed = false;
+            updateRecommendsBlockVisibility();
             return;
         }
+
+        // 未安装的包才允许显示推荐包区块
+        m_recommendsAllowed = true;
     }
 }
 
@@ -988,14 +1035,26 @@ void SingleInstallPage::afterGetAutherFalse()
     if (m_operate == Install) {
         m_installButton->setVisible(true);
         m_installButton->setFocus();
+
+        // 授权取消后恢复推荐包控件，并复位为未勾选，避免隐藏状态下继续生效
+        m_recommendsAllowed = true;
+        m_recommendsWidget->setChecked(false);
+        m_packagesModel->setInstallRecommends(false);
+        updateRecommendsBlockVisibility();
     } else if (m_operate == Uninstall) {
         m_reinstallButton->setVisible(true);
         m_uninstallButton->setVisible(true);
         m_reinstallButton->setFocus();
+
+        m_recommendsAllowed = false;
+        updateRecommendsBlockVisibility();
     } else if (m_operate == Reinstall) {
         m_reinstallButton->setVisible(true);
         m_uninstallButton->setVisible(true);
         m_reinstallButton->setFocus();
+
+        m_recommendsAllowed = false;
+        updateRecommendsBlockVisibility();
     }
 
     if (m_showRemovePackages) {

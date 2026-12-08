@@ -9,11 +9,11 @@
 #include "model/packageanalyzer.h"
 #include "view/widgets/removepackagesdialog.h"
 #include "view/widgets/workerprogress.h"
+#include "view/widgets/recommendsinfowidget.h"
 #include "utils/qaptkeepmodecompat.h"
 #include "utils/utils.h"
 
 #include <DDialog>
-#include <DLabel>
 
 #include <QApplication>
 #include <QIcon>
@@ -129,6 +129,10 @@ void MultipleInstallPage::initPkgDependsInfoView()
     m_showDependsView->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
     m_contentLayout->addWidget(m_showDependsButton);
     m_contentLayout->addWidget(m_showDependsView);
+
+    // 推荐包安装控件（复选框 + 提示文本），初始隐藏
+    m_recommendsWidget = new RecommendsInfoWidget(this);
+    m_contentLayout->addWidget(m_recommendsWidget);
 }
 
 void MultipleInstallPage::initUI()
@@ -358,6 +362,9 @@ void MultipleInstallPage::initConnections()
 
     //批量包依赖关系显示
     connect(m_debListModel, &DebListModel::signalMultDependPackages, this, &MultipleInstallPage::slotDependPackages);
+
+    //推荐包信息信号
+    connect(m_debListModel, &DebListModel::signalRecommendsInfo, m_recommendsWidget, &RecommendsInfoWidget::setRecommendsInfo);
 }
 
 void MultipleInstallPage::slotWorkerFinshed()
@@ -381,6 +388,8 @@ void MultipleInstallPage::slotInstallClicked()
         return;
 
     slotHiddenCancelButton();
+    // 读取推荐包复选框状态（控件不可见时为 false）
+    m_debListModel->setInstallRecommends(m_recommendsWidget->isChecked());
     m_debListModel->slotInstallPackages();
 }
 
@@ -529,6 +538,7 @@ void MultipleInstallPage::slotHiddenCancelButton()
     m_appsListView->setRightMenuShowStatus(false);      //安装开始时，不允许调用右键菜单
     m_backButton->setVisible(false);                    //隐藏返回按钮
     m_installButton->setVisible(false);                 //隐藏安装按钮
+    m_recommendsWidget->setVisible(false);
 
     m_showDependsButton->shrinkContent();
     m_showDependsButton->setVisible(false);
@@ -622,6 +632,11 @@ void MultipleInstallPage::afterGetAutherFalse()
     m_installButton->setVisible(true);          //显示安装按钮
     m_installButton->setFocus();
     m_infoControlButton->shrink();              //收缩安装信息，下次出现时是收缩的
+
+    // 授权取消后恢复推荐包控件，并复位为未勾选，避免隐藏状态下继续生效
+    m_recommendsWidget->setChecked(false);
+    m_debListModel->setInstallRecommends(false);
+    m_recommendsWidget->setVisible(m_recommendsWidget->hasRecommends());
 
     //授权取消或授权失败后，允许右键菜单弹出
     m_appsListView->setRightMenuShowStatus(true);
