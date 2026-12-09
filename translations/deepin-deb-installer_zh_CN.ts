@@ -417,6 +417,24 @@
     </message>
 </context>
 <context>
+    <name>RecommendsInfoWidget</name>
+    <message>
+        <location filename="../src/deb-installer/view/widgets/recommendsinfowidget.cpp" line="16"/>
+        <source>Install recommended packages</source>
+        <translation>安装推荐包</translation>
+    </message>
+    <message>
+        <location filename="../src/deb-installer/view/widgets/recommendsinfowidget.cpp" line="92"/>
+        <source>Will install: </source>
+        <translation>将会安装：</translation>
+    </message>
+    <message>
+        <location filename="../src/deb-installer/view/widgets/recommendsinfowidget.cpp" line="109"/>
+        <source> etc. %1 more</source>
+        <translation> 等 %1 个</translation>
+    </message>
+</context>
+<context>
     <name>QApplication</name>
     <message>
         <location filename="../src/deb-installer/view/pages/multipleinstallpage.cpp" line="30"/>
