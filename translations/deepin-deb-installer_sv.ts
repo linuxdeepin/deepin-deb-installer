@@ -242,7 +242,7 @@
         <location filename="../src/deb-installer/model/deblistmodel.cpp" line="985"/>
         <location filename="../src/deb-installer/model/deblistmodel.cpp" line="991"/>
         <source>Broken dependencies: %1</source>
-        <translation>Trasiga beroenden: %1</translation>
+        <translation>Olösta beroenden: %1</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/model/deblistmodel.cpp" line="158"/>
@@ -467,7 +467,7 @@
     <message>
         <location filename="../src/deb-installer/view/pages/settingdialog.cpp" line="87"/>
         <source>Security Center &gt; Tools &gt; App Security</source>
-        <translation>Säkerhetscenter &gt; Verktyg &gt; Appsäkerhet</translation>
+        <translation>Säkerhetscenter &gt; Verktyg &gt; Programsäkerhet</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/pages/settingdialog.cpp" line="92"/>
