@@ -1,4 +1,4 @@
-<?xml version="1.0" ?><!DOCTYPE TS><TS language="hi_IN" version="2.1"><context>
+<?xml version="1.0" ?><!DOCTYPE TS><TS language="hi" version="2.1"><context>
 <name>desktop</name>
 <message>
     <location filename="Desktop Entry]Name" line="0"/>
