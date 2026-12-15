@@ -11,7 +11,7 @@
 <message>
     <location filename="Desktop Entry]Comment" line="0"/>
     <source>Package Installer helps users install and remove local packages, and supports bulk installation.</source>
-    <translation>Paketinstalleraren hjälper användare att installera och ta bort lokala paket och stöder gruppinstallation.</translation>
+    <translation>Paketinstalleraren hjälper användare att installera och ta bort lokala paket och stöder massinstallation.</translation>
 </message>
 </context>
 </TS>
