@@ -115,139 +115,151 @@
 <context>
     <name>DebListModel</name>
     <message>
-        <location filename="../src/deb-installer/model/deblistmodel.cpp" line="87"/>
-        <location filename="../src/deb-installer/model/deblistmodel.cpp" line="104"/>
+        <location filename="../src/deb-installer/model/deblistmodel.cpp" line="95"/>
+        <location filename="../src/deb-installer/model/deblistmodel.cpp" line="112"/>
         <source>Installation failed, please check your network connection</source>
         <translation>安裝失敗，請檢查網路連線</translation>
     </message>
     <message>
-        <location filename="../src/deb-installer/model/deblistmodel.cpp" line="89"/>
+        <location filename="../src/deb-installer/model/deblistmodel.cpp" line="97"/>
         <source>Installation failed, please check for updates in Control Center</source>
         <translation>安裝失敗，請於控制中心檢查更新</translation>
     </message>
     <message>
-        <location filename="../src/deb-installer/model/deblistmodel.cpp" line="92"/>
-        <location filename="../src/deb-installer/model/deblistmodel.cpp" line="96"/>
-        <location filename="../src/deb-installer/model/deblistmodel.cpp" line="108"/>
+        <location filename="../src/deb-installer/model/deblistmodel.cpp" line="100"/>
+        <location filename="../src/deb-installer/model/deblistmodel.cpp" line="104"/>
+        <location filename="../src/deb-installer/model/deblistmodel.cpp" line="116"/>
         <source>Installation failed, insufficient disk space</source>
         <translation>安裝失敗，磁碟機空間不足</translation>
     </message>
     <message>
-        <location filename="../src/deb-installer/model/deblistmodel.cpp" line="113"/>
+        <location filename="../src/deb-installer/model/deblistmodel.cpp" line="121"/>
         <source>No digital signature</source>
         <translation>無數位簽章</translation>
     </message>
     <message>
-        <location filename="../src/deb-installer/model/deblistmodel.cpp" line="117"/>
-        <location filename="../src/deb-installer/model/deblistmodel.cpp" line="653"/>
+        <location filename="../src/deb-installer/model/deblistmodel.cpp" line="125"/>
+        <location filename="../src/deb-installer/model/deblistmodel.cpp" line="725"/>
         <source>Invalid digital signature</source>
         <translation>數位簽章無效</translation>
     </message>
     <message>
-        <location filename="../src/deb-installer/model/deblistmodel.cpp" line="124"/>
-        <location filename="../src/deb-installer/model/deblistmodel.cpp" line="646"/>
-        <location filename="../src/deb-installer/model/deblistmodel.cpp" line="1620"/>
+        <location filename="../src/deb-installer/model/deblistmodel.cpp" line="132"/>
+        <location filename="../src/deb-installer/model/deblistmodel.cpp" line="718"/>
+        <location filename="../src/deb-installer/model/deblistmodel.cpp" line="1825"/>
         <source>The administrator has set policies to prevent installation of this package</source>
         <translation>管理員已限制，該軟體禁止安裝</translation>
     </message>
     <message>
-        <location filename="../src/deb-installer/model/deblistmodel.cpp" line="129"/>
+        <location filename="../src/deb-installer/model/deblistmodel.cpp" line="139"/>
         <source>Installation Failed</source>
         <translation>安裝失敗</translation>
     </message>
     <message>
-        <location filename="../src/deb-installer/model/deblistmodel.cpp" line="655"/>
+        <location filename="../src/deb-installer/model/deblistmodel.cpp" line="727"/>
         <source>Failed to install %1</source>
         <translation>%1安裝失敗</translation>
     </message>
     <message>
-        <location filename="../src/deb-installer/model/deblistmodel.cpp" line="1663"/>
+        <location filename="../src/deb-installer/model/deblistmodel.cpp" line="859"/>
+        <source>Dependencies are installed, installing %1 directly</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/deb-installer/model/deblistmodel.cpp" line="1000"/>
+        <source>Keep mode failed: no zero-removal plan</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/deb-installer/model/deblistmodel.cpp" line="1868"/>
         <source>This package does not have a valid digital signature and has been blocked from installing/running. Go to Security Center &gt; Tools &gt; App Security to change the settings.</source>
         <translation>安裝包沒有有效的數位簽章，已被禁止安裝/執行，請前往安全中心-安全工具-應用安全進行調整。</translation>
     </message>
     <message>
-        <location filename="../src/deb-installer/model/deblistmodel.cpp" line="997"/>
+        <location filename="../src/deb-installer/model/deblistmodel.cpp" line="1202"/>
         <source>Unable to install - no digital signature</source>
         <translation>無法安裝，安裝包無數位簽章</translation>
     </message>
     <message>
-        <location filename="../src/deb-installer/model/deblistmodel.cpp" line="998"/>
+        <location filename="../src/deb-installer/model/deblistmodel.cpp" line="1203"/>
         <source>Please go to Control Center to enable developer mode and try again. Proceed?</source>
         <translation>請進入控制中心，開啟開發者模式後，再嘗試繼續安裝。是否前往？</translation>
     </message>
     <message>
-        <location filename="../src/deb-installer/model/deblistmodel.cpp" line="1001"/>
-        <location filename="../src/deb-installer/model/deblistmodel.cpp" line="1666"/>
+        <location filename="../src/deb-installer/model/deblistmodel.cpp" line="1206"/>
+        <location filename="../src/deb-installer/model/deblistmodel.cpp" line="1871"/>
         <source>Cancel</source>
         <comment>button</comment>
         <translation>取 消</translation>
     </message>
     <message>
-        <location filename="../src/deb-installer/model/deblistmodel.cpp" line="1002"/>
-        <location filename="../src/deb-installer/model/deblistmodel.cpp" line="1667"/>
+        <location filename="../src/deb-installer/model/deblistmodel.cpp" line="1207"/>
+        <location filename="../src/deb-installer/model/deblistmodel.cpp" line="1872"/>
         <source>Proceed</source>
         <comment>button</comment>
         <translation>前 往</translation>
     </message>
     <message>
-        <location filename="../src/deb-installer/model/deblistmodel.cpp" line="955"/>
-        <location filename="../src/deb-installer/model/deblistmodel.cpp" line="1057"/>
-        <location filename="../src/deb-installer/model/deblistmodel.cpp" line="1622"/>
+        <location filename="../src/deb-installer/model/deblistmodel.cpp" line="1160"/>
+        <location filename="../src/deb-installer/model/deblistmodel.cpp" line="1262"/>
+        <location filename="../src/deb-installer/model/deblistmodel.cpp" line="1827"/>
         <source>OK</source>
         <comment>button</comment>
         <translation>確 定</translation>
     </message>
     <message>
-        <location filename="../src/deb-installer/model/deblistmodel.cpp" line="959"/>
+        <location filename="../src/deb-installer/model/deblistmodel.cpp" line="1164"/>
         <source>Failed to install %1: no valid digital signature</source>
         <translation>無法安裝%1，安裝包無有效的數位簽章</translation>
     </message>
     <message>
-        <location filename="../src/deb-installer/model/deblistmodel.cpp" line="1095"/>
+        <location filename="../src/deb-installer/model/deblistmodel.cpp" line="1300"/>
         <source>This package does not have a valid digital signature. Continue with the installation?</source>
         <translation>此安裝包沒有有效的數位簽章，是否繼續安裝？</translation>
     </message>
     <message>
-        <location filename="../src/deb-installer/model/deblistmodel.cpp" line="1097"/>
+        <location filename="../src/deb-installer/model/deblistmodel.cpp" line="1302"/>
         <source>Cancel</source>
         <translation>取 消</translation>
     </message>
     <message>
-        <location filename="../src/deb-installer/model/deblistmodel.cpp" line="1098"/>
+        <location filename="../src/deb-installer/model/deblistmodel.cpp" line="1303"/>
         <source>Continue</source>
         <comment>button</comment>
         <translation>繼續</translation>
     </message>
     <message>
-        <location filename="../src/deb-installer/model/deblistmodel.cpp" line="953"/>
-        <location filename="../src/deb-installer/model/deblistmodel.cpp" line="1054"/>
-        <location filename="../src/deb-installer/model/deblistmodel.cpp" line="1619"/>
-        <location filename="../src/deb-installer/model/deblistmodel.cpp" line="1662"/>
+        <location filename="../src/deb-installer/model/deblistmodel.cpp" line="1158"/>
+        <location filename="../src/deb-installer/model/deblistmodel.cpp" line="1259"/>
+        <location filename="../src/deb-installer/model/deblistmodel.cpp" line="1824"/>
+        <location filename="../src/deb-installer/model/deblistmodel.cpp" line="1867"/>
         <source>Unable to install</source>
         <translation>無法安裝</translation>
     </message>
     <message>
-        <location filename="../src/deb-installer/model/deblistmodel.cpp" line="1055"/>
+        <location filename="../src/deb-installer/model/deblistmodel.cpp" line="1260"/>
         <source>This package does not have a valid digital signature</source>
         <translation>此安裝包沒有有效的數位簽章</translation>
     </message>
     <message>
-        <location filename="../src/deb-installer/model/deblistmodel.cpp" line="658"/>
-        <location filename="../src/deb-installer/model/deblistmodel.cpp" line="663"/>
+        <location filename="../src/deb-installer/model/deblistmodel.cpp" line="730"/>
+        <location filename="../src/deb-installer/model/deblistmodel.cpp" line="735"/>
         <source>Broken dependencies: %1</source>
         <translation>缺少依賴軟體：%1</translation>
     </message>
     <message>
-        <location filename="../src/deb-installer/model/deblistmodel.cpp" line="121"/>
+        <location filename="../src/deb-installer/model/deblistmodel.cpp" line="129"/>
         <source>Authentication failed</source>
         <translation>配置授權失敗</translation>
     </message>
     <message>
-        <location filename="../src/deb-installer/model/deblistmodel.cpp" line="644"/>
+        <location filename="../src/deb-installer/model/deblistmodel.cpp" line="716"/>
         <source>Unmatched package architecture</source>
         <translation>軟體套件結構不符合規範</translation>
     </message>
     <message>
+        <location filename="../src/deb-installer/model/deblistmodel.cpp" line="134"/>
+        <location filename="../src/deb-installer/model/deblistmodel.cpp" line="999"/>
         <source>Unable to keep installed packages and install</source>
         <translation>無法保留軟體包並安裝</translation>
     </message>
@@ -268,67 +280,71 @@
 <context>
     <name>MultipleInstallPage</name>
     <message>
-        <location filename="../src/deb-installer/view/pages/multipleinstallpage.cpp" line="33"/>
+        <location filename="../src/deb-installer/view/pages/multipleinstallpage.cpp" line="38"/>
         <source>Show details</source>
         <translation>顯示詳細訊息</translation>
     </message>
     <message>
-        <location filename="../src/deb-installer/view/pages/multipleinstallpage.cpp" line="33"/>
+        <location filename="../src/deb-installer/view/pages/multipleinstallpage.cpp" line="38"/>
         <source>Collapse</source>
         <comment>button</comment>
         <translation>隱 藏</translation>
     </message>
     <message>
-        <location filename="../src/deb-installer/view/pages/multipleinstallpage.cpp" line="168"/>
+        <location filename="../src/deb-installer/view/pages/multipleinstallpage.cpp" line="177"/>
         <source>Install</source>
         <comment>button</comment>
         <translation>安 裝</translation>
     </message>
     <message>
-        <location filename="../src/deb-installer/view/pages/multipleinstallpage.cpp" line="169"/>
+        <location filename="../src/deb-installer/view/pages/multipleinstallpage.cpp" line="178"/>
         <source>Done</source>
         <comment>button</comment>
         <translation>完 成</translation>
     </message>
     <message>
-        <location filename="../src/deb-installer/view/pages/multipleinstallpage.cpp" line="171"/>
+        <location filename="../src/deb-installer/view/pages/multipleinstallpage.cpp" line="180"/>
         <source>Back</source>
         <comment>button</comment>
         <translation>返 回</translation>
     </message>
     <message>
-        <location filename="../src/deb-installer/view/pages/multipleinstallpage.cpp" line="497"/>
+        <location filename="../src/deb-installer/view/pages/multipleinstallpage.cpp" line="588"/>
         <source>Install %1 will remove: </source>
         <translation>安裝%1將會卸載：</translation>
     </message>
     <message>
-        <location filename="../src/deb-installer/view/pages/multipleinstallpage.cpp" line="513"/>
+        <location filename="../src/deb-installer/view/pages/multipleinstallpage.cpp" line="604"/>
         <source>Dependencies in the repository</source>
         <translation>倉庫中存在的依賴包</translation>
     </message>
     <message>
-        <location filename="../src/deb-installer/view/pages/multipleinstallpage.cpp" line="519"/>
+        <location filename="../src/deb-installer/view/pages/multipleinstallpage.cpp" line="610"/>
         <source>Missing dependencies</source>
         <translation>倉庫中缺失的依賴包</translation>
     </message>
     <message>
-        <location filename="../src/deb-installer/view/pages/multipleinstallpage.cpp" line="571"/>
+        <location filename="../src/deb-installer/view/pages/multipleinstallpage.cpp" line="670"/>
         <source>Installing dependencies: %1</source>
         <translation>正在安裝依賴：%1</translation>
     </message>
     <message>
+        <location filename="../src/deb-installer/view/pages/multipleinstallpage.cpp" line="430"/>
         <source>%1 package(s)</source>
         <translation>%1 個軟體包</translation>
     </message>
     <message>
+        <location filename="../src/deb-installer/view/pages/multipleinstallpage.cpp" line="457"/>
         <source>Unable to keep installed packages and install</source>
         <translation>無法保留軟體包並安裝</translation>
     </message>
     <message>
+        <location filename="../src/deb-installer/view/pages/multipleinstallpage.cpp" line="458"/>
         <source>The installation has been terminated; no packages were installed or removed.</source>
         <translation>安裝已終止，未執行安裝或解除安裝。</translation>
     </message>
     <message>
+        <location filename="../src/deb-installer/view/pages/multipleinstallpage.cpp" line="459"/>
         <source>Back to Installation</source>
         <translation>返回安裝頁</translation>
     </message>
@@ -336,22 +352,22 @@
 <context>
     <name>PackageSelectItem</name>
     <message>
-        <location filename="../src/deb-installer/view/widgets/packageselectitem.cpp" line="82"/>
+        <location filename="../src/deb-installer/view/widgets/packageselectitem.cpp" line="91"/>
         <source>Same version installed</source>
         <translation>已安裝相同版本</translation>
     </message>
     <message>
-        <location filename="../src/deb-installer/view/widgets/packageselectitem.cpp" line="85"/>
+        <location filename="../src/deb-installer/view/widgets/packageselectitem.cpp" line="94"/>
         <source>Earlier version installed: %1</source>
         <translation>已安裝舊版本：%1</translation>
     </message>
     <message>
-        <location filename="../src/deb-installer/view/widgets/packageselectitem.cpp" line="89"/>
+        <location filename="../src/deb-installer/view/widgets/packageselectitem.cpp" line="98"/>
         <source>Later version installed: %1</source>
         <translation>已安裝較新的版本：%1</translation>
     </message>
     <message>
-        <location filename="../src/deb-installer/view/widgets/packageselectitem.cpp" line="94"/>
+        <location filename="../src/deb-installer/view/widgets/packageselectitem.cpp" line="103"/>
         <source>Unmatched package architecture</source>
         <translation>軟體套件結構不符合規範</translation>
     </message>
@@ -359,12 +375,12 @@
 <context>
     <name>PackageSelectView</name>
     <message>
-        <location filename="../src/deb-installer/view/pages/packageselectview.cpp" line="22"/>
+        <location filename="../src/deb-installer/view/pages/packageselectview.cpp" line="23"/>
         <source>Select all</source>
         <translation>全選</translation>
     </message>
     <message>
-        <location filename="../src/deb-installer/view/pages/packageselectview.cpp" line="23"/>
+        <location filename="../src/deb-installer/view/pages/packageselectview.cpp" line="24"/>
         <source>Install</source>
         <comment>button</comment>
         <translation>安 裝</translation>
@@ -417,29 +433,11 @@
     </message>
 </context>
 <context>
-    <name>RecommendsInfoWidget</name>
-    <message>
-        <location filename="../src/deb-installer/view/widgets/recommendsinfowidget.cpp" line="16"/>
-        <source>Install recommended packages</source>
-        <translation>安裝推薦包</translation>
-    </message>
-    <message>
-        <location filename="../src/deb-installer/view/widgets/recommendsinfowidget.cpp" line="92"/>
-        <source>Will install: </source>
-        <translation>將會安裝：</translation>
-    </message>
-    <message>
-        <location filename="../src/deb-installer/view/widgets/recommendsinfowidget.cpp" line="109"/>
-        <source> etc. %1 more</source>
-        <translation> 等 %1 個</translation>
-    </message>
-</context>
-<context>
     <name>QApplication</name>
     <message>
-        <location filename="../src/deb-installer/view/pages/multipleinstallpage.cpp" line="30"/>
-        <location filename="../src/deb-installer/view/pages/singleinstallpage.cpp" line="45"/>
-        <location filename="../src/deb-installer/view/pages/singleinstallpage.cpp" line="46"/>
+        <location filename="../src/deb-installer/view/pages/multipleinstallpage.cpp" line="35"/>
+        <location filename="../src/deb-installer/view/pages/singleinstallpage.cpp" line="48"/>
+        <location filename="../src/deb-installer/view/pages/singleinstallpage.cpp" line="49"/>
         <source>Collapse</source>
         <comment>button</comment>
         <translation>隱 藏</translation>
@@ -474,132 +472,195 @@
     </message>
 </context>
 <context>
+    <name>RecommendsInfoWidget</name>
+    <message>
+        <location filename="../src/deb-installer/view/widgets/recommendsinfowidget.cpp" line="16"/>
+        <source>Install recommended packages</source>
+        <translation>安裝推薦包</translation>
+    </message>
+    <message>
+        <location filename="../src/deb-installer/view/widgets/recommendsinfowidget.cpp" line="92"/>
+        <source>Will install: </source>
+        <translation>將會安裝：</translation>
+    </message>
+    <message>
+        <location filename="../src/deb-installer/view/widgets/recommendsinfowidget.cpp" line="112"/>
+        <source> etc. %1 more</source>
+        <translation> 等 %1 個</translation>
+    </message>
+</context>
+<context>
+    <name>RemovePackagesDialog</name>
+    <message>
+        <location filename="../src/deb-installer/view/widgets/removepackagesdialog.cpp" line="33"/>
+        <source>Remove other packages?</source>
+        <translation>是否解除安裝其他軟體？</translation>
+    </message>
+    <message>
+        <location filename="../src/deb-installer/view/widgets/removepackagesdialog.cpp" line="34"/>
+        <source>Installing %1 will remove %2 package(s), which may affect your system.</source>
+        <translation>本次安裝 %1 預計解除安裝 %2 個軟體包，可能影響使用。</translation>
+    </message>
+    <message>
+        <location filename="../src/deb-installer/view/widgets/removepackagesdialog.cpp" line="49"/>
+        <source>Show details</source>
+        <translation>顯示詳細資訊</translation>
+    </message>
+    <message>
+        <location filename="../src/deb-installer/view/widgets/removepackagesdialog.cpp" line="60"/>
+        <source>%1  version %2  %3
+</source>
+        <translation>%1  版本 %2  %3
+</translation>
+    </message>
+    <message>
+        <location filename="../src/deb-installer/view/widgets/removepackagesdialog.cpp" line="86"/>
+        <source>Cancel Installation</source>
+        <translation>取消安裝</translation>
+    </message>
+    <message>
+        <location filename="../src/deb-installer/view/widgets/removepackagesdialog.cpp" line="88"/>
+        <source>Keep and Install</source>
+        <translation>保留並安裝</translation>
+    </message>
+    <message>
+        <location filename="../src/deb-installer/view/widgets/removepackagesdialog.cpp" line="90"/>
+        <source>Uninstall and Install</source>
+        <translation>解除安裝並安裝</translation>
+    </message>
+    <message>
+        <location filename="../src/deb-installer/view/widgets/removepackagesdialog.cpp" line="97"/>
+        <source>The package management component on this system does not support keeping installed packages.</source>
+        <translation>目前系統的套件管理元件不支援保留安裝</translation>
+    </message>
+</context>
+<context>
     <name>SingleInstallPage</name>
     <message>
-        <location filename="../src/deb-installer/view/pages/singleinstallpage.cpp" line="758"/>
+        <location filename="../src/deb-installer/view/pages/singleinstallpage.cpp" line="830"/>
         <source>Collapse</source>
         <translation>隱藏</translation>
     </message>
     <message>
-        <location filename="../src/deb-installer/view/pages/singleinstallpage.cpp" line="346"/>
-        <location filename="../src/deb-installer/view/pages/singleinstallpage.cpp" line="893"/>
-        <location filename="../src/deb-installer/view/pages/singleinstallpage.cpp" line="1083"/>
+        <location filename="../src/deb-installer/view/pages/singleinstallpage.cpp" line="349"/>
+        <location filename="../src/deb-installer/view/pages/singleinstallpage.cpp" line="989"/>
+        <location filename="../src/deb-installer/view/pages/singleinstallpage.cpp" line="1200"/>
         <source>Reinstall</source>
         <translation>重 裝</translation>
     </message>
     <message>
-        <location filename="../src/deb-installer/view/pages/singleinstallpage.cpp" line="896"/>
-        <location filename="../src/deb-installer/view/pages/singleinstallpage.cpp" line="1086"/>
+        <location filename="../src/deb-installer/view/pages/singleinstallpage.cpp" line="992"/>
+        <location filename="../src/deb-installer/view/pages/singleinstallpage.cpp" line="1203"/>
         <source>Later version installed: %1</source>
         <translation>已安裝較新的版本：%1</translation>
     </message>
     <message>
-        <location filename="../src/deb-installer/view/pages/singleinstallpage.cpp" line="898"/>
-        <location filename="../src/deb-installer/view/pages/singleinstallpage.cpp" line="1088"/>
+        <location filename="../src/deb-installer/view/pages/singleinstallpage.cpp" line="994"/>
+        <location filename="../src/deb-installer/view/pages/singleinstallpage.cpp" line="1205"/>
         <source>Downgrade</source>
         <translation>安裝舊版本</translation>
     </message>
     <message>
-        <location filename="../src/deb-installer/view/pages/singleinstallpage.cpp" line="901"/>
-        <location filename="../src/deb-installer/view/pages/singleinstallpage.cpp" line="1091"/>
+        <location filename="../src/deb-installer/view/pages/singleinstallpage.cpp" line="997"/>
+        <location filename="../src/deb-installer/view/pages/singleinstallpage.cpp" line="1208"/>
         <source>Earlier version installed: %1</source>
         <translation>已安裝舊版本：%1</translation>
     </message>
     <message>
-        <location filename="../src/deb-installer/view/pages/singleinstallpage.cpp" line="982"/>
+        <location filename="../src/deb-installer/view/pages/singleinstallpage.cpp" line="1099"/>
         <source>Installing dependencies: %1</source>
         <translation>正在安裝依賴：%1</translation>
     </message>
     <message>
-        <location filename="../src/deb-installer/view/pages/singleinstallpage.cpp" line="1130"/>
+        <location filename="../src/deb-installer/view/pages/singleinstallpage.cpp" line="1247"/>
         <source>Failed to install %1</source>
         <translation>%1安裝失敗</translation>
     </message>
     <message>
-        <location filename="../src/deb-installer/view/pages/singleinstallpage.cpp" line="186"/>
+        <location filename="../src/deb-installer/view/pages/singleinstallpage.cpp" line="189"/>
         <source>Version: </source>
         <translation>版本：</translation>
     </message>
     <message>
-        <location filename="../src/deb-installer/view/pages/singleinstallpage.cpp" line="338"/>
+        <location filename="../src/deb-installer/view/pages/singleinstallpage.cpp" line="341"/>
         <source>Install</source>
         <comment>button</comment>
         <translation>安 裝</translation>
     </message>
     <message>
-        <location filename="../src/deb-installer/view/pages/singleinstallpage.cpp" line="342"/>
+        <location filename="../src/deb-installer/view/pages/singleinstallpage.cpp" line="345"/>
         <source>Remove</source>
         <comment>button</comment>
         <translation>移 除</translation>
     </message>
     <message>
-        <location filename="../src/deb-installer/view/pages/singleinstallpage.cpp" line="350"/>
+        <location filename="../src/deb-installer/view/pages/singleinstallpage.cpp" line="353"/>
         <source>OK</source>
         <comment>button</comment>
         <translation>確 定</translation>
     </message>
     <message>
-        <location filename="../src/deb-installer/view/pages/singleinstallpage.cpp" line="354"/>
+        <location filename="../src/deb-installer/view/pages/singleinstallpage.cpp" line="357"/>
         <source>Back</source>
         <comment>button</comment>
         <translation>返 回</translation>
     </message>
     <message>
-        <location filename="../src/deb-installer/view/pages/singleinstallpage.cpp" line="358"/>
+        <location filename="../src/deb-installer/view/pages/singleinstallpage.cpp" line="361"/>
         <source>Done</source>
         <comment>button</comment>
         <translation>完 成</translation>
     </message>
     <message>
-        <location filename="../src/deb-installer/view/pages/singleinstallpage.cpp" line="728"/>
+        <location filename="../src/deb-installer/view/pages/singleinstallpage.cpp" line="800"/>
         <source>Installed successfully</source>
         <translation>安裝成功</translation>
     </message>
     <message>
-        <location filename="../src/deb-installer/view/pages/singleinstallpage.cpp" line="733"/>
+        <location filename="../src/deb-installer/view/pages/singleinstallpage.cpp" line="805"/>
         <source>Uninstalled successfully</source>
         <translation>解除安裝成功</translation>
     </message>
     <message>
-        <location filename="../src/deb-installer/view/pages/singleinstallpage.cpp" line="748"/>
+        <location filename="../src/deb-installer/view/pages/singleinstallpage.cpp" line="820"/>
         <source>Uninstall Failed</source>
         <translation>解除安裝失敗</translation>
     </message>
     <message>
-        <location filename="../src/deb-installer/view/pages/singleinstallpage.cpp" line="783"/>
+        <location filename="../src/deb-installer/view/pages/singleinstallpage.cpp" line="855"/>
         <source>Install %1 will remove: </source>
         <translation>安裝%1將會卸載：</translation>
     </message>
     <message>
-        <location filename="../src/deb-installer/view/pages/singleinstallpage.cpp" line="803"/>
+        <location filename="../src/deb-installer/view/pages/singleinstallpage.cpp" line="875"/>
         <source>Dependencies in the repository</source>
         <translation>倉庫中存在的依賴包</translation>
     </message>
     <message>
-        <location filename="../src/deb-installer/view/pages/singleinstallpage.cpp" line="809"/>
+        <location filename="../src/deb-installer/view/pages/singleinstallpage.cpp" line="881"/>
         <source>Missing dependencies</source>
         <translation>倉庫中缺失的依賴包</translation>
     </message>
     <message>
-        <location filename="../src/deb-installer/view/pages/singleinstallpage.cpp" line="903"/>
-        <location filename="../src/deb-installer/view/pages/singleinstallpage.cpp" line="1093"/>
+        <location filename="../src/deb-installer/view/pages/singleinstallpage.cpp" line="999"/>
+        <location filename="../src/deb-installer/view/pages/singleinstallpage.cpp" line="1210"/>
         <source>Update</source>
         <comment>button</comment>
         <translation>更 新</translation>
     </message>
     <message>
-        <location filename="../src/deb-installer/view/pages/singleinstallpage.cpp" line="1135"/>
+        <location filename="../src/deb-installer/view/pages/singleinstallpage.cpp" line="1252"/>
         <source>Invalid digital signature</source>
         <translation>數位簽章無效</translation>
     </message>
     <message>
-        <location filename="../src/deb-installer/view/pages/singleinstallpage.cpp" line="174"/>
+        <location filename="../src/deb-installer/view/pages/singleinstallpage.cpp" line="177"/>
         <source>Name: </source>
         <translation>名稱：</translation>
     </message>
     <message>
-        <location filename="../src/deb-installer/view/pages/singleinstallpage.cpp" line="892"/>
-        <location filename="../src/deb-installer/view/pages/singleinstallpage.cpp" line="1082"/>
+        <location filename="../src/deb-installer/view/pages/singleinstallpage.cpp" line="988"/>
+        <location filename="../src/deb-installer/view/pages/singleinstallpage.cpp" line="1199"/>
         <source>Same version installed</source>
         <translation>已安裝相同版本</translation>
     </message>
@@ -607,16 +668,16 @@
 <context>
     <name>SingleInstallPage_Install</name>
     <message>
-        <location filename="../src/deb-installer/view/pages/singleinstallpage.cpp" line="45"/>
-        <location filename="../src/deb-installer/view/pages/singleinstallpage.cpp" line="557"/>
-        <location filename="../src/deb-installer/view/pages/singleinstallpage.cpp" line="585"/>
-        <location filename="../src/deb-installer/view/pages/singleinstallpage.cpp" line="727"/>
+        <location filename="../src/deb-installer/view/pages/singleinstallpage.cpp" line="48"/>
+        <location filename="../src/deb-installer/view/pages/singleinstallpage.cpp" line="571"/>
+        <location filename="../src/deb-installer/view/pages/singleinstallpage.cpp" line="608"/>
+        <location filename="../src/deb-installer/view/pages/singleinstallpage.cpp" line="799"/>
         <source>Show details</source>
         <translation>顯示詳細訊息</translation>
     </message>
     <message>
-        <location filename="../src/deb-installer/view/pages/multipleinstallpage.cpp" line="30"/>
-        <location filename="../src/deb-installer/view/pages/singleinstallpage.cpp" line="46"/>
+        <location filename="../src/deb-installer/view/pages/multipleinstallpage.cpp" line="35"/>
+        <location filename="../src/deb-installer/view/pages/singleinstallpage.cpp" line="49"/>
         <source>Show dependencies</source>
         <translation>顯示依賴包關係</translation>
     </message>
@@ -624,8 +685,8 @@
 <context>
     <name>SingleInstallPage_Uninstall</name>
     <message>
-        <location filename="../src/deb-installer/view/pages/singleinstallpage.cpp" line="612"/>
-        <location filename="../src/deb-installer/view/pages/singleinstallpage.cpp" line="732"/>
+        <location filename="../src/deb-installer/view/pages/singleinstallpage.cpp" line="676"/>
+        <location filename="../src/deb-installer/view/pages/singleinstallpage.cpp" line="804"/>
         <source>Show details</source>
         <translation>顯示卸載進程</translation>
     </message>
@@ -683,41 +744,4 @@ The system or other applications may not work properly</source>
         <translation>軟體包安裝器用來幫助使用者安裝和移除本機軟體包。支援批次安裝。</translation>
     </message>
 </context>
-  <context>
-    <name>RemovePackagesDialog</name>
-    <message>
-        <source>Remove other packages?</source>
-        <translation>是否解除安裝其他軟體？</translation>
-    </message>
-    <message>
-        <source>Installing %1 will remove %2 package(s), which may affect your system.</source>
-        <translation>本次安裝 %1 預計解除安裝 %2 個軟體包，可能影響使用。</translation>
-    </message>
-    <message>
-        <source>Show details</source>
-        <translation>顯示詳細資訊</translation>
-    </message>
-    <message>
-        <source>%1  version %2  %3
-</source>
-        <translation>%1  版本 %2  %3
-</translation>
-    </message>
-    <message>
-        <source>Cancel Installation</source>
-        <translation>取消安裝</translation>
-    </message>
-    <message>
-        <source>Keep and Install</source>
-        <translation>保留並安裝</translation>
-    </message>
-    <message>
-        <source>Uninstall and Install</source>
-        <translation>解除安裝並安裝</translation>
-    </message>
-    <message>
-        <source>The package management component on this system does not support keeping installed packages.</source>
-        <translation>目前系統的套件管理元件不支援保留安裝</translation>
-    </message>
-  </context>
 </TS>
