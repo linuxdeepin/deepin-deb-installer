@@ -21,6 +21,7 @@
 #include <QDir>
 #include <QFileInfo>
 #include <QApt/Config>
+#include <QApt/MarkingErrorInfo>
 #include <QtConcurrent>
 
 #include <fstream>
@@ -1353,6 +1354,61 @@ QStringList PackagesManager::debFileAvailableRecommends(const QString &filePath)
     const auto &debConflicts = debFile.conflicts();
     const auto &debBreaks = debFile.breaks();
 
+    // 推荐包自身 conflicts/breaks 命中已安装包时，视为不可安装。
+    // 与主包自身 control 冲突的依赖层预检保持一致：dpkg/apt 单独安装该包
+    // 会因为冲突无法成功，推荐包清单不应展示它，更不能让安装事务静默移除已装包。
+    auto recommendedConflictsInstalled = [](const QApt::Package *recommended) -> bool {
+        Backend *backend = PackageAnalyzer::instance().backendPtr();
+        if (!backend || !recommended)
+            return false;
+        const QList<DependencyItem> conflictItems = recommended->breaks() + recommended->conflicts();
+        for (const auto &item : conflictItems) {
+            for (const DependencyInfo &info : item) {
+                QApt::Package *installed = backend->package(info.packageName());
+                if (installed && installed->isInstalled()
+                    && Deb::DebPackage::needRemoveByVersion(installed->installedVersion(),
+                                                            info.packageVersion(), info.relationType())) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    };
+
+    // 推荐包自身依赖链若会移除已安装包（如 A 依赖 C，C 与已装 B 冲突），
+    // 或者推荐包依赖不可满足无法安装，都不能静默进入推荐清单；
+    // 通过临时标记推荐包并检查移除集合与可安装状态来过滤该候选。
+    auto recommendedUnsafeToInstall = [](QApt::Package *recommended) -> bool {
+        Backend *backend = PackageAnalyzer::instance().backendPtr();
+        if (!backend || !recommended)
+            return false;
+        const bool keepMode = QaptKeepModeCompat::keepMode(backend);
+        if (keepMode && QaptKeepModeCompat::keepModeFailed(backend))
+            return false;
+        if (keepMode)
+            QaptKeepModeCompat::setKeepMode(backend, false);
+
+        auto collectToRemove = [backend]() {
+            QSet<QString> names;
+            for (const QApt::Package *pkg : backend->markedPackages()) {
+                if (pkg->state() & QApt::Package::ToRemove)
+                    names.insert(pkg->name());
+            }
+            return names;
+        };
+
+        backend->saveCacheState();
+        const QSet<QString> before = collectToRemove();
+        recommended->setInstall();
+        const QSet<QString> after = collectToRemove();
+        const bool installBroken = recommended->wouldBreak()
+                || !recommended->brokenReason().isEmpty();
+        backend->undo();
+        if (keepMode)
+            QaptKeepModeCompat::setKeepMode(backend, true);
+        return installBroken || !(after - before).isEmpty();
+    };
+
     // 独立解析推荐包，不复用 packageCandidateChoose()，避免污染硬依赖状态
     // 每个 or-group 只选第一个可满足的候选包（参考 packageCandidateChoose 的 first-satisfiable 模式）
     for (const auto &candidateList : recommends) {
@@ -1393,9 +1449,14 @@ QStringList PackagesManager::debFileAvailableRecommends(const QString &filePath)
             if (containsPkg(package->name(), debConflicts) ||
                 containsPkg(package->name(), debBreaks))
                 continue;
-            // 3) 推荐包自身 conflicts/replaces 与已安装包的冲突校验
-            //    isConflictSatisfy 内部先检查 isInstalledConflict，再检查自身 conflicts/replaces
+            // 3) 推荐包自身 conflicts/breaks 与已安装包的冲突校验
+            if (recommendedConflictsInstalled(package))
+                continue;
+            // 4) 已安装包 conflicts 与推荐包的冲突校验
             if (!isConflictSatisfy(package->architecture(), package).is_ok())
+                continue;
+            // 5) 推荐包依赖链会连带移除已安装包，或依赖不可满足无法安装时，跳过该推荐包
+            if (recommendedUnsafeToInstall(package))
                 continue;
 
             const QString choosedName = package->name() + resolvMultiArchAnnotation(QString(), package->architecture());
