@@ -20,22 +20,22 @@
     <message>
         <location filename="../src/deb-installer/view/pages/backendprocesspage.cpp" line="16"/>
         <source>Loading packages...</source>
-        <translation type="unfinished"></translation>
+        <translation>Đang tải gói...</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/pages/backendprocesspage.cpp" line="17"/>
         <source>%1/%2 loaded</source>
-        <translation type="unfinished"></translation>
+        <translation>%1/%2 đã tải</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/pages/backendprocesspage.cpp" line="20"/>
         <source>Initializing...</source>
-        <translation type="unfinished"></translation>
+        <translation>Khởi tạo...</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/pages/backendprocesspage.cpp" line="34"/>
         <source>Updating package cache...</source>
-        <translation type="unfinished"></translation>
+        <translation>Đang cập nhật bộ nhớ đệm gói...</translation>
     </message>
 </context>
 <context>
@@ -43,7 +43,7 @@
     <message>
         <location filename="../src/deb-installer/view/pages/ddimerrorpage.cpp" line="17"/>
         <source>OK</source>
-        <translation type="unfinished">OK</translation>
+        <translation>OK</translation>
     </message>
 </context>
 <context>
@@ -56,28 +56,30 @@
     <message>
         <location filename="../src/deb-installer/view/pages/debinstaller.cpp" line="111"/>
         <source>Settings</source>
-        <translation type="unfinished"></translation>
+        <translation>Cài đặt</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/pages/debinstaller.cpp" line="132"/>
         <location filename="../src/deb-installer/view/pages/debinstaller.cpp" line="556"/>
         <source>Installing other packages... Please open it later.</source>
-        <translation type="unfinished"></translation>
+        <translation>Đang cài đặt các gói khác... Mở ứng dụng sau.</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/pages/debinstaller.cpp" line="560"/>
         <source>Parsing failed: An illegal file structure was found in the manifest file!</source>
-        <translation type="unfinished"></translation>
+        <translation>Phân tích thất bại: Có cấu trúc tệp bất hợp pháp được tìm thấy trong tệp manifest!
+</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/pages/debinstaller.cpp" line="562"/>
         <source>Parsing failed: An illegal version number was found in the manifest file!</source>
-        <translation type="unfinished"></translation>
+        <translation>Phân tích thất bại: Số phiên bản bất hợp pháp được tìm thấy trong tệp manifest!
+</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/pages/debinstaller.cpp" line="564"/>
         <source>No deb packages found. Please check the folder.</source>
-        <translation type="unfinished"></translation>
+        <translation>Không tìm thấy các gói deb. Vui lòng kiểm tra thư mục.</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/pages/debinstaller.cpp" line="650"/>
@@ -87,12 +89,12 @@
     <message>
         <location filename="../src/deb-installer/view/pages/debinstaller.cpp" line="658"/>
         <source>You can only install local deb packages</source>
-        <translation type="unfinished"></translation>
+        <translation>Bạn chỉ có thể cài đặt các gói deb cục bộ</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/pages/debinstaller.cpp" line="666"/>
         <source>No permission to access this folder</source>
-        <translation type="unfinished"></translation>
+        <translation>Không có quyền truy cập vào thư mục này</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/pages/debinstaller.cpp" line="680"/>
@@ -102,7 +104,7 @@
     <message>
         <location filename="../src/deb-installer/view/pages/debinstaller.cpp" line="689"/>
         <source>%1 does not exist, please reselect</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 không tồn tại, vui lòng chọn lại</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/pages/debinstaller.cpp" line="336"/>
@@ -135,26 +137,26 @@
     <message>
         <location filename="../src/deb-installer/model/deblistmodel.cpp" line="121"/>
         <source>No digital signature</source>
-        <translation type="unfinished"></translation>
+        <translation>Không có chữ ký số</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/model/deblistmodel.cpp" line="125"/>
         <location filename="../src/deb-installer/model/deblistmodel.cpp" line="725"/>
         <source>Invalid digital signature</source>
-        <translation type="unfinished"></translation>
+        <translation>Chữ ký số không hợp lệ</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/model/deblistmodel.cpp" line="132"/>
         <location filename="../src/deb-installer/model/deblistmodel.cpp" line="718"/>
         <location filename="../src/deb-installer/model/deblistmodel.cpp" line="1825"/>
         <source>The administrator has set policies to prevent installation of this package</source>
-        <translation type="unfinished"></translation>
+        <translation>Quản trị viên đã thiết lập chính sách ngăn chặn việc cài đặt gói này</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/model/deblistmodel.cpp" line="134"/>
         <location filename="../src/deb-installer/model/deblistmodel.cpp" line="999"/>
         <source>Unable to keep installed packages and install</source>
-        <translation type="unfinished"></translation>
+        <translation>Không thể giữ lại các gói đã cài đặt và cài đặt</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/model/deblistmodel.cpp" line="139"/>
@@ -169,17 +171,17 @@
     <message>
         <location filename="../src/deb-installer/model/deblistmodel.cpp" line="1868"/>
         <source>This package does not have a valid digital signature and has been blocked from installing/running. Go to Security Center &gt; Tools &gt; App Security to change the settings.</source>
-        <translation type="unfinished"></translation>
+        <translation> gói cài đặt này không có chữ ký số hợp lệ và đã bị chặn cài đặt/thực thi. Hãy chuyển đến Trung tâm Bảo mật &gt; Công cụ &gt; Bảo mật ứng dụng để thay đổi cài đặt.</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/model/deblistmodel.cpp" line="1202"/>
         <source>Unable to install - no digital signature</source>
-        <translation type="unfinished"></translation>
+        <translation>Không thể cài đặt - không có chữ ký số</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/model/deblistmodel.cpp" line="1203"/>
         <source>Please go to Control Center to enable developer mode and try again. Proceed?</source>
-        <translation type="unfinished"></translation>
+        <translation>Vui lòng vào Trung tâm điều khiển, bật chế độ nhà phát triển rồi thử lại. Tiếp tục?</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/model/deblistmodel.cpp" line="1206"/>
@@ -193,7 +195,7 @@
         <location filename="../src/deb-installer/model/deblistmodel.cpp" line="1872"/>
         <source>Proceed</source>
         <comment>button</comment>
-        <translation type="unfinished"></translation>
+        <translation>Tiếp tục</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/model/deblistmodel.cpp" line="1160"/>
@@ -206,22 +208,23 @@
     <message>
         <location filename="../src/deb-installer/model/deblistmodel.cpp" line="859"/>
         <source>Dependencies are installed, installing %1 directly</source>
-        <translation type="unfinished"></translation>
+        <translation>Các gói phụ thuộc đã được cài đặt, đang cài đặt trực tiếp %1</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/model/deblistmodel.cpp" line="1000"/>
         <source>Keep mode failed: no zero-removal plan</source>
-        <translation type="unfinished"></translation>
+        <translation>Chế độ giữ lại thất bại: không có kế hoạch không gỡ bỏ</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/model/deblistmodel.cpp" line="1164"/>
         <source>Failed to install %1: no valid digital signature</source>
-        <translation type="unfinished"></translation>
+        <translation>Thất bại trong việc cài đặt %1: không có chữ ký số hợp lệ</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/model/deblistmodel.cpp" line="1300"/>
         <source>This package does not have a valid digital signature. Continue with the installation?</source>
-        <translation type="unfinished"></translation>
+        <translation>Gói này không có chữ ký số hợp lệ. Tiếp tục cài đặt?
+</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/model/deblistmodel.cpp" line="1302"/>
@@ -232,7 +235,7 @@
         <location filename="../src/deb-installer/model/deblistmodel.cpp" line="1303"/>
         <source>Continue</source>
         <comment>button</comment>
-        <translation type="unfinished"></translation>
+        <translation>Tiếp tục</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/model/deblistmodel.cpp" line="1158"/>
@@ -311,37 +314,37 @@
     <message>
         <location filename="../src/deb-installer/view/pages/multipleinstallpage.cpp" line="430"/>
         <source>%1 package(s)</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 gói</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/pages/multipleinstallpage.cpp" line="457"/>
         <source>Unable to keep installed packages and install</source>
-        <translation type="unfinished"></translation>
+        <translation>Không thể giữ lại các gói đã cài đặt và cài đặt</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/pages/multipleinstallpage.cpp" line="458"/>
         <source>The installation has been terminated; no packages were installed or removed.</source>
-        <translation type="unfinished"></translation>
+        <translation>Quá trình cài đặt đã bị dừng; không có gói nào được cài đặt hoặc gỡ bỏ.</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/pages/multipleinstallpage.cpp" line="459"/>
         <source>Back to Installation</source>
-        <translation type="unfinished"></translation>
+        <translation>Quay lại cài đặt</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/pages/multipleinstallpage.cpp" line="588"/>
         <source>Install %1 will remove: </source>
-        <translation type="unfinished"></translation>
+        <translation>Cài đặt %1 sẽ gỡ cài đặt:</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/pages/multipleinstallpage.cpp" line="604"/>
         <source>Dependencies in the repository</source>
-        <translation type="unfinished"></translation>
+        <translation>Tùy thuộc trong kho</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/pages/multipleinstallpage.cpp" line="610"/>
         <source>Missing dependencies</source>
-        <translation type="unfinished"></translation>
+        <translation>Tùy thuộc thiếu</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/pages/multipleinstallpage.cpp" line="670"/>
@@ -354,22 +357,22 @@
     <message>
         <location filename="../src/deb-installer/view/widgets/packageselectitem.cpp" line="91"/>
         <source>Same version installed</source>
-        <translation type="unfinished">Có một phiên bản tương tự đã được cài đặt</translation>
+        <translation>Có một phiên bản tương tự đã được cài đặt</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/widgets/packageselectitem.cpp" line="94"/>
         <source>Earlier version installed: %1</source>
-        <translation type="unfinished">Phiên bản đã cài đặt trước đó: %1</translation>
+        <translation>Phiên bản đã cài đặt trước đó: %1</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/widgets/packageselectitem.cpp" line="98"/>
         <source>Later version installed: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Phiên bản mới nhất đã cài: %1</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/widgets/packageselectitem.cpp" line="103"/>
         <source>Unmatched package architecture</source>
-        <translation type="unfinished">Không trùng kiến trúc gói</translation>
+        <translation>Không trùng kiến trúc gói</translation>
     </message>
 </context>
 <context>
@@ -377,13 +380,13 @@
     <message>
         <location filename="../src/deb-installer/view/pages/packageselectview.cpp" line="23"/>
         <source>Select all</source>
-        <translation type="unfinished"></translation>
+        <translation>Chọn tất cả</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/pages/packageselectview.cpp" line="24"/>
         <source>Install</source>
         <comment>button</comment>
-        <translation type="unfinished">Cài dặt</translation>
+        <translation>Cài dặt</translation>
     </message>
 </context>
 <context>
@@ -448,27 +451,27 @@
     <message>
         <location filename="../src/deb-installer/view/pages/setting_translation.cpp" line="9"/>
         <source>Basic</source>
-        <translation type="unfinished"></translation>
+        <translation>Cơ bản</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/pages/setting_translation.cpp" line="10"/>
         <source>Check digital signatures if the developer mode is enabled</source>
-        <translation type="unfinished"></translation>
+        <translation>Kiểm tra chữ ký số nếu chế độ phát triển được kích hoạt</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/model/packageslistdelegate.cpp" line="267"/>
         <source>Will remove: </source>
-        <translation type="unfinished"></translation>
+        <translation>Sẽ gỡ cài đặt:</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/pages/settingdialog.cpp" line="82"/>
         <source>To install unsigned apps, go to Security Center &gt; Tools &gt; App Security, and select the app types that can be installed.</source>
-        <translation type="unfinished"></translation>
+        <translation>Để cài đặt ứng dụng chưa ký, hãy vào Trung tâm bảo mật &gt; Công cụ &gt; Bảo mật ứng dụng và chọn loại ứng dụng được phép cài đặt.</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/pages/settingdialog.cpp" line="84"/>
         <source>Security Center &gt; Tools &gt; App Security</source>
-        <translation type="unfinished"></translation>
+        <translation>Trung tâm Bảo mật &gt; Công cụ &gt; Bảo mật ứng dụng</translation>
     </message>
 </context>
 <context>
@@ -476,17 +479,17 @@
     <message>
         <location filename="../src/deb-installer/view/widgets/recommendsinfowidget.cpp" line="16"/>
         <source>Install recommended packages</source>
-        <translation type="unfinished"></translation>
+        <translation>Cài đặt các gói đề xuất</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/widgets/recommendsinfowidget.cpp" line="92"/>
         <source>Will install: </source>
-        <translation type="unfinished"></translation>
+        <translation>Sẽ cài đặt: </translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/widgets/recommendsinfowidget.cpp" line="112"/>
         <source> etc. %1 more</source>
-        <translation type="unfinished"></translation>
+        <translation> v.v. thêm %1</translation>
     </message>
 </context>
 <context>
@@ -494,43 +497,44 @@
     <message>
         <location filename="../src/deb-installer/view/widgets/removepackagesdialog.cpp" line="33"/>
         <source>Remove other packages?</source>
-        <translation type="unfinished"></translation>
+        <translation>Gỡ bỏ các gói khác?</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/widgets/removepackagesdialog.cpp" line="34"/>
         <source>Installing %1 will remove %2 package(s), which may affect your system.</source>
-        <translation type="unfinished"></translation>
+        <translation>Cài đặt %1 sẽ gỡ bỏ %2 gói, điều này có thể ảnh hưởng đến hệ thống của bạn.</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/widgets/removepackagesdialog.cpp" line="49"/>
         <source>Show details</source>
-        <translation type="unfinished">Hiện chi tiết</translation>
+        <translation>Hiện chi tiết</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/widgets/removepackagesdialog.cpp" line="60"/>
         <source>%1  version %2  %3
 </source>
-        <translation type="unfinished"></translation>
+        <translation>%1  phiên bản %2  %3
+</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/widgets/removepackagesdialog.cpp" line="86"/>
         <source>Cancel Installation</source>
-        <translation type="unfinished"></translation>
+        <translation>Hủy cài đặt</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/widgets/removepackagesdialog.cpp" line="88"/>
         <source>Keep and Install</source>
-        <translation type="unfinished"></translation>
+        <translation>Giữ lại và cài đặt</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/widgets/removepackagesdialog.cpp" line="90"/>
         <source>Uninstall and Install</source>
-        <translation type="unfinished"></translation>
+        <translation>Gỡ bỏ và cài đặt</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/widgets/removepackagesdialog.cpp" line="97"/>
         <source>The package management component on this system does not support keeping installed packages.</source>
-        <translation type="unfinished"></translation>
+        <translation>Thành phần quản lý gói trên hệ thống này không hỗ trợ giữ lại các gói đã cài đặt.</translation>
     </message>
 </context>
 <context>
@@ -557,7 +561,7 @@
         <location filename="../src/deb-installer/view/pages/singleinstallpage.cpp" line="994"/>
         <location filename="../src/deb-installer/view/pages/singleinstallpage.cpp" line="1205"/>
         <source>Downgrade</source>
-        <translation type="unfinished"></translation>
+        <translation>Giảm phiên bản</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/pages/singleinstallpage.cpp" line="997"/>
@@ -628,29 +632,29 @@
     <message>
         <location filename="../src/deb-installer/view/pages/singleinstallpage.cpp" line="855"/>
         <source>Install %1 will remove: </source>
-        <translation type="unfinished"></translation>
+        <translation>Cài đặt %1 sẽ gỡ cài đặt:</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/pages/singleinstallpage.cpp" line="875"/>
         <source>Dependencies in the repository</source>
-        <translation type="unfinished"></translation>
+        <translation>Tùy thuộc trong kho</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/pages/singleinstallpage.cpp" line="881"/>
         <source>Missing dependencies</source>
-        <translation type="unfinished"></translation>
+        <translation>Tùy thuộc thiếu</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/pages/singleinstallpage.cpp" line="999"/>
         <location filename="../src/deb-installer/view/pages/singleinstallpage.cpp" line="1210"/>
         <source>Update</source>
         <comment>button</comment>
-        <translation type="unfinished"></translation>
+        <translation>Cập nhật</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/pages/singleinstallpage.cpp" line="1252"/>
         <source>Invalid digital signature</source>
-        <translation type="unfinished"></translation>
+        <translation>Chữ ký số không hợp lệ</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/pages/singleinstallpage.cpp" line="177"/>
@@ -678,7 +682,7 @@
         <location filename="../src/deb-installer/view/pages/multipleinstallpage.cpp" line="35"/>
         <location filename="../src/deb-installer/view/pages/singleinstallpage.cpp" line="49"/>
         <source>Show dependencies</source>
-        <translation type="unfinished"></translation>
+        <translation>Hiển thị phụ thuộc</translation>
     </message>
 </context>
 <context>

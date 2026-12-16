@@ -20,22 +20,22 @@
     <message>
         <location filename="../src/deb-installer/view/pages/backendprocesspage.cpp" line="16"/>
         <source>Loading packages...</source>
-        <translation type="unfinished"></translation>
+        <translation>Учитываем пакете...</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/pages/backendprocesspage.cpp" line="17"/>
         <source>%1/%2 loaded</source>
-        <translation type="unfinished"></translation>
+        <translation>%1/%2 учитываем</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/pages/backendprocesspage.cpp" line="20"/>
         <source>Initializing...</source>
-        <translation type="unfinished"></translation>
+        <translation>Иницијализација...</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/pages/backendprocesspage.cpp" line="34"/>
         <source>Updating package cache...</source>
-        <translation type="unfinished"></translation>
+        <translation>Ажурирање кеша пакета...</translation>
     </message>
 </context>
 <context>
@@ -62,22 +62,22 @@
         <location filename="../src/deb-installer/view/pages/debinstaller.cpp" line="132"/>
         <location filename="../src/deb-installer/view/pages/debinstaller.cpp" line="556"/>
         <source>Installing other packages... Please open it later.</source>
-        <translation type="unfinished"></translation>
+        <translation>Инсталирање других пакета... Молимо вас, отворите га касније.</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/pages/debinstaller.cpp" line="560"/>
         <source>Parsing failed: An illegal file structure was found in the manifest file!</source>
-        <translation type="unfinished"></translation>
+        <translation>Парсиранje неuspelo: У манифесту је пронађена невалидна структура датотеке!</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/pages/debinstaller.cpp" line="562"/>
         <source>Parsing failed: An illegal version number was found in the manifest file!</source>
-        <translation type="unfinished"></translation>
+        <translation>Парсиранje неuspelo: У манифесту је пронађен невалидан број верзије!</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/pages/debinstaller.cpp" line="564"/>
         <source>No deb packages found. Please check the folder.</source>
-        <translation type="unfinished"></translation>
+        <translation>Нису пронађени deb пакети. Молимо вас проверите фолдер.</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/pages/debinstaller.cpp" line="650"/>
@@ -92,7 +92,7 @@
     <message>
         <location filename="../src/deb-installer/view/pages/debinstaller.cpp" line="666"/>
         <source>No permission to access this folder</source>
-        <translation type="unfinished"></translation>
+        <translation>Нема дозволе за приступ овом фолдеру</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/pages/debinstaller.cpp" line="680"/>
@@ -154,7 +154,7 @@
         <location filename="../src/deb-installer/model/deblistmodel.cpp" line="134"/>
         <location filename="../src/deb-installer/model/deblistmodel.cpp" line="999"/>
         <source>Unable to keep installed packages and install</source>
-        <translation type="unfinished"></translation>
+        <translation>Није могуће задржати инсталиране пакете и инсталирати</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/model/deblistmodel.cpp" line="139"/>
@@ -169,7 +169,7 @@
     <message>
         <location filename="../src/deb-installer/model/deblistmodel.cpp" line="1868"/>
         <source>This package does not have a valid digital signature and has been blocked from installing/running. Go to Security Center &gt; Tools &gt; App Security to change the settings.</source>
-        <translation type="unfinished"></translation>
+        <translation>Овај пакет нема валидног цифралног потписа и је блокован за инсталирање/извршење. Идите у Сигурносни центар &gt; Инструменти &gt; Сигурност апликација да бисте променили поставке.</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/model/deblistmodel.cpp" line="1202"/>
@@ -206,17 +206,17 @@
     <message>
         <location filename="../src/deb-installer/model/deblistmodel.cpp" line="859"/>
         <source>Dependencies are installed, installing %1 directly</source>
-        <translation type="unfinished"></translation>
+        <translation>Зависности су инсталиране, инсталира се %1 директно</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/model/deblistmodel.cpp" line="1000"/>
         <source>Keep mode failed: no zero-removal plan</source>
-        <translation type="unfinished"></translation>
+        <translation>Режим задржавања није успео: нема плана без уклањања</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/model/deblistmodel.cpp" line="1164"/>
         <source>Failed to install %1: no valid digital signature</source>
-        <translation type="unfinished"></translation>
+        <translation>Неуспешно инсталирање %1: нема валидног цифралног потписа</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/model/deblistmodel.cpp" line="1300"/>
@@ -311,27 +311,27 @@
     <message>
         <location filename="../src/deb-installer/view/pages/multipleinstallpage.cpp" line="430"/>
         <source>%1 package(s)</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 пакет(а)</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/pages/multipleinstallpage.cpp" line="457"/>
         <source>Unable to keep installed packages and install</source>
-        <translation type="unfinished"></translation>
+        <translation>Није могуће задржати инсталиране пакете и инсталирати</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/pages/multipleinstallpage.cpp" line="458"/>
         <source>The installation has been terminated; no packages were installed or removed.</source>
-        <translation type="unfinished"></translation>
+        <translation>Инсталација је прекинута; ниједан пакет није инсталиран нити уклоњен.</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/pages/multipleinstallpage.cpp" line="459"/>
         <source>Back to Installation</source>
-        <translation type="unfinished"></translation>
+        <translation>Назад на инсталацију</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/pages/multipleinstallpage.cpp" line="588"/>
         <source>Install %1 will remove: </source>
-        <translation type="unfinished"></translation>
+        <translation>Инсталирање %1 ће уклонити: </translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/pages/multipleinstallpage.cpp" line="604"/>
@@ -377,7 +377,7 @@
     <message>
         <location filename="../src/deb-installer/view/pages/packageselectview.cpp" line="23"/>
         <source>Select all</source>
-        <translation type="unfinished"></translation>
+        <translation>Изабери све</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/pages/packageselectview.cpp" line="24"/>
@@ -458,17 +458,17 @@
     <message>
         <location filename="../src/deb-installer/model/packageslistdelegate.cpp" line="267"/>
         <source>Will remove: </source>
-        <translation type="unfinished"></translation>
+        <translation>Ће да уклони: </translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/pages/settingdialog.cpp" line="82"/>
         <source>To install unsigned apps, go to Security Center &gt; Tools &gt; App Security, and select the app types that can be installed.</source>
-        <translation type="unfinished"></translation>
+        <translation>Да бисте инсталирали непотисане апликације, идите на Центар за безбедност &gt; Алатке &gt; Безбедност апликација и изаберите типове апликација које се могу инсталирати.</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/pages/settingdialog.cpp" line="84"/>
         <source>Security Center &gt; Tools &gt; App Security</source>
-        <translation type="unfinished"></translation>
+        <translation>Сигурносни центар &gt; Инструменти &gt; Сигурност апликација</translation>
     </message>
 </context>
 <context>
@@ -476,17 +476,17 @@
     <message>
         <location filename="../src/deb-installer/view/widgets/recommendsinfowidget.cpp" line="16"/>
         <source>Install recommended packages</source>
-        <translation type="unfinished"></translation>
+        <translation>Инсталирај препоручене пакете</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/widgets/recommendsinfowidget.cpp" line="92"/>
         <source>Will install: </source>
-        <translation type="unfinished"></translation>
+        <translation>Инсталираће: </translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/widgets/recommendsinfowidget.cpp" line="112"/>
         <source> etc. %1 more</source>
-        <translation type="unfinished"></translation>
+        <translation> итд. још %1</translation>
     </message>
 </context>
 <context>
@@ -494,43 +494,44 @@
     <message>
         <location filename="../src/deb-installer/view/widgets/removepackagesdialog.cpp" line="33"/>
         <source>Remove other packages?</source>
-        <translation type="unfinished"></translation>
+        <translation>Уклонити друге пакете?</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/widgets/removepackagesdialog.cpp" line="34"/>
         <source>Installing %1 will remove %2 package(s), which may affect your system.</source>
-        <translation type="unfinished"></translation>
+        <translation>Инсталирање %1 ће уклонити %2 пакет(а), што може утицати на ваш систем.</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/widgets/removepackagesdialog.cpp" line="49"/>
         <source>Show details</source>
-        <translation type="unfinished">Детаљи</translation>
+        <translation>Детаљи</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/widgets/removepackagesdialog.cpp" line="60"/>
         <source>%1  version %2  %3
 </source>
-        <translation type="unfinished"></translation>
+        <translation>%1  верзија %2  %3
+</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/widgets/removepackagesdialog.cpp" line="86"/>
         <source>Cancel Installation</source>
-        <translation type="unfinished"></translation>
+        <translation>Откажи инсталацију</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/widgets/removepackagesdialog.cpp" line="88"/>
         <source>Keep and Install</source>
-        <translation type="unfinished"></translation>
+        <translation>Задржи и инсталирај</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/widgets/removepackagesdialog.cpp" line="90"/>
         <source>Uninstall and Install</source>
-        <translation type="unfinished"></translation>
+        <translation>Деинсталирај и инсталирај</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/widgets/removepackagesdialog.cpp" line="97"/>
         <source>The package management component on this system does not support keeping installed packages.</source>
-        <translation type="unfinished"></translation>
+        <translation>Компонента за управљање пакетима на овом систему не подржава задржавање инсталираних пакета.</translation>
     </message>
 </context>
 <context>
@@ -628,7 +629,7 @@
     <message>
         <location filename="../src/deb-installer/view/pages/singleinstallpage.cpp" line="855"/>
         <source>Install %1 will remove: </source>
-        <translation type="unfinished"></translation>
+        <translation>Инсталирање %1 ће уклонити: </translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/pages/singleinstallpage.cpp" line="875"/>

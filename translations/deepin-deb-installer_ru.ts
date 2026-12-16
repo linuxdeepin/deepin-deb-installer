@@ -20,22 +20,22 @@
     <message>
         <location filename="../src/deb-installer/view/pages/backendprocesspage.cpp" line="16"/>
         <source>Loading packages...</source>
-        <translation type="unfinished"></translation>
+        <translation>Загрузка пакетов…</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/pages/backendprocesspage.cpp" line="17"/>
         <source>%1/%2 loaded</source>
-        <translation type="unfinished"></translation>
+        <translation>Загружено %1 из %2</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/pages/backendprocesspage.cpp" line="20"/>
         <source>Initializing...</source>
-        <translation type="unfinished"></translation>
+        <translation>Инициализация…</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/pages/backendprocesspage.cpp" line="34"/>
         <source>Updating package cache...</source>
-        <translation type="unfinished"></translation>
+        <translation>Обновление кэша пакетов…</translation>
     </message>
 </context>
 <context>
@@ -62,22 +62,22 @@
         <location filename="../src/deb-installer/view/pages/debinstaller.cpp" line="132"/>
         <location filename="../src/deb-installer/view/pages/debinstaller.cpp" line="556"/>
         <source>Installing other packages... Please open it later.</source>
-        <translation type="unfinished"></translation>
+        <translation>Установка других пакетов… Пожалуйста, откройте позже.</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/pages/debinstaller.cpp" line="560"/>
         <source>Parsing failed: An illegal file structure was found in the manifest file!</source>
-        <translation type="unfinished"></translation>
+        <translation>Ошибка анализа: в файле манифеста обнаружена недопустимая структура файла!</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/pages/debinstaller.cpp" line="562"/>
         <source>Parsing failed: An illegal version number was found in the manifest file!</source>
-        <translation type="unfinished"></translation>
+        <translation>Ошибка анализа: в файле манифеста обнаружен недопустимый номер версии!</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/pages/debinstaller.cpp" line="564"/>
         <source>No deb packages found. Please check the folder.</source>
-        <translation type="unfinished"></translation>
+        <translation>DEB-пакеты не найдены. Проверьте папку.</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/pages/debinstaller.cpp" line="650"/>
@@ -92,7 +92,7 @@
     <message>
         <location filename="../src/deb-installer/view/pages/debinstaller.cpp" line="666"/>
         <source>No permission to access this folder</source>
-        <translation type="unfinished"></translation>
+        <translation>Нет прав доступа к этой папке</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/pages/debinstaller.cpp" line="680"/>
@@ -154,7 +154,7 @@
         <location filename="../src/deb-installer/model/deblistmodel.cpp" line="134"/>
         <location filename="../src/deb-installer/model/deblistmodel.cpp" line="999"/>
         <source>Unable to keep installed packages and install</source>
-        <translation type="unfinished"></translation>
+        <translation>Невозможно сохранить установленные пакеты и выполнить установку</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/model/deblistmodel.cpp" line="139"/>
@@ -169,7 +169,7 @@
     <message>
         <location filename="../src/deb-installer/model/deblistmodel.cpp" line="1868"/>
         <source>This package does not have a valid digital signature and has been blocked from installing/running. Go to Security Center &gt; Tools &gt; App Security to change the settings.</source>
-        <translation type="unfinished"></translation>
+        <translation>Этот пакет не имеет действительной цифровой подписи и заблокирован для установки/запуска. Перейдите в Центр безопасности &gt; Инструменты &gt; Безопасность приложений, чтобы изменить настройки.</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/model/deblistmodel.cpp" line="1202"/>
@@ -206,17 +206,17 @@
     <message>
         <location filename="../src/deb-installer/model/deblistmodel.cpp" line="859"/>
         <source>Dependencies are installed, installing %1 directly</source>
-        <translation type="unfinished"></translation>
+        <translation>Зависимости установлены, устанавливается %1 напрямую</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/model/deblistmodel.cpp" line="1000"/>
         <source>Keep mode failed: no zero-removal plan</source>
-        <translation type="unfinished"></translation>
+        <translation>Режим сохранения не удался: нет плана без удаления</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/model/deblistmodel.cpp" line="1164"/>
         <source>Failed to install %1: no valid digital signature</source>
-        <translation type="unfinished"></translation>
+        <translation>Не удалось установить %1: нет действительной цифровой подписи</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/model/deblistmodel.cpp" line="1300"/>
@@ -311,27 +311,27 @@
     <message>
         <location filename="../src/deb-installer/view/pages/multipleinstallpage.cpp" line="430"/>
         <source>%1 package(s)</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 пакет(ов)</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/pages/multipleinstallpage.cpp" line="457"/>
         <source>Unable to keep installed packages and install</source>
-        <translation type="unfinished"></translation>
+        <translation>Невозможно сохранить установленные пакеты и выполнить установку</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/pages/multipleinstallpage.cpp" line="458"/>
         <source>The installation has been terminated; no packages were installed or removed.</source>
-        <translation type="unfinished"></translation>
+        <translation>Установка была прервана; ни один пакет не был установлен или удалён.</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/pages/multipleinstallpage.cpp" line="459"/>
         <source>Back to Installation</source>
-        <translation type="unfinished"></translation>
+        <translation>Назад к установке</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/pages/multipleinstallpage.cpp" line="588"/>
         <source>Install %1 will remove: </source>
-        <translation type="unfinished"></translation>
+        <translation>Установка %1 приведёт к удалению:</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/pages/multipleinstallpage.cpp" line="604"/>
@@ -377,7 +377,7 @@
     <message>
         <location filename="../src/deb-installer/view/pages/packageselectview.cpp" line="23"/>
         <source>Select all</source>
-        <translation type="unfinished"></translation>
+        <translation>Выбрать всё</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/pages/packageselectview.cpp" line="24"/>
@@ -458,17 +458,17 @@
     <message>
         <location filename="../src/deb-installer/model/packageslistdelegate.cpp" line="267"/>
         <source>Will remove: </source>
-        <translation type="unfinished"></translation>
+        <translation>Будет удалено:</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/pages/settingdialog.cpp" line="82"/>
         <source>To install unsigned apps, go to Security Center &gt; Tools &gt; App Security, and select the app types that can be installed.</source>
-        <translation type="unfinished"></translation>
+        <translation>Чтобы установить неподписанные приложения, перейдите в Центр безопасности &gt; Инструменты &gt; Безопасность приложений и выберите типы приложений, которые можно установить.</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/pages/settingdialog.cpp" line="84"/>
         <source>Security Center &gt; Tools &gt; App Security</source>
-        <translation type="unfinished"></translation>
+        <translation>Центр безопасности &gt; Инструменты &gt; Безопасность приложений</translation>
     </message>
 </context>
 <context>
@@ -476,17 +476,17 @@
     <message>
         <location filename="../src/deb-installer/view/widgets/recommendsinfowidget.cpp" line="16"/>
         <source>Install recommended packages</source>
-        <translation type="unfinished"></translation>
+        <translation>Установить рекомендуемые пакеты</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/widgets/recommendsinfowidget.cpp" line="92"/>
         <source>Will install: </source>
-        <translation type="unfinished"></translation>
+        <translation>Будет установлено: </translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/widgets/recommendsinfowidget.cpp" line="112"/>
         <source> etc. %1 more</source>
-        <translation type="unfinished"></translation>
+        <translation> и ещё %1</translation>
     </message>
 </context>
 <context>
@@ -494,43 +494,44 @@
     <message>
         <location filename="../src/deb-installer/view/widgets/removepackagesdialog.cpp" line="33"/>
         <source>Remove other packages?</source>
-        <translation type="unfinished"></translation>
+        <translation>Удалить другие пакеты?</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/widgets/removepackagesdialog.cpp" line="34"/>
         <source>Installing %1 will remove %2 package(s), which may affect your system.</source>
-        <translation type="unfinished"></translation>
+        <translation>Установка %1 удалит %2 пакет(ов), что может повлиять на вашу систему.</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/widgets/removepackagesdialog.cpp" line="49"/>
         <source>Show details</source>
-        <translation type="unfinished">Показать подробности</translation>
+        <translation>Показать подробности</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/widgets/removepackagesdialog.cpp" line="60"/>
         <source>%1  version %2  %3
 </source>
-        <translation type="unfinished"></translation>
+        <translation>%1  версия %2  %3
+</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/widgets/removepackagesdialog.cpp" line="86"/>
         <source>Cancel Installation</source>
-        <translation type="unfinished"></translation>
+        <translation>Отменить установку</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/widgets/removepackagesdialog.cpp" line="88"/>
         <source>Keep and Install</source>
-        <translation type="unfinished"></translation>
+        <translation>Сохранить и установить</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/widgets/removepackagesdialog.cpp" line="90"/>
         <source>Uninstall and Install</source>
-        <translation type="unfinished"></translation>
+        <translation>Удалить и установить</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/widgets/removepackagesdialog.cpp" line="97"/>
         <source>The package management component on this system does not support keeping installed packages.</source>
-        <translation type="unfinished"></translation>
+        <translation>Компонент управления пакетами в этой системе не поддерживает сохранение установленных пакетов.</translation>
     </message>
 </context>
 <context>
@@ -628,7 +629,7 @@
     <message>
         <location filename="../src/deb-installer/view/pages/singleinstallpage.cpp" line="855"/>
         <source>Install %1 will remove: </source>
-        <translation type="unfinished"></translation>
+        <translation>Установка %1 приведёт к удалению:</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/pages/singleinstallpage.cpp" line="875"/>
