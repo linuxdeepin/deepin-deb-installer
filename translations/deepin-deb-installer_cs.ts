@@ -35,7 +35,7 @@
     <message>
         <location filename="../src/deb-installer/view/pages/backendprocesspage.cpp" line="34"/>
         <source>Updating package cache...</source>
-        <translation type="unfinished"></translation>
+        <translation>Aktualizace mezipaměti balíčků...</translation>
     </message>
 </context>
 <context>
@@ -92,7 +92,7 @@
     <message>
         <location filename="../src/deb-installer/view/pages/debinstaller.cpp" line="666"/>
         <source>No permission to access this folder</source>
-        <translation type="unfinished"></translation>
+        <translation>Nemáte oprávnění k přístupu do tohoto adresáře</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/pages/debinstaller.cpp" line="680"/>
@@ -154,7 +154,7 @@
         <location filename="../src/deb-installer/model/deblistmodel.cpp" line="134"/>
         <location filename="../src/deb-installer/model/deblistmodel.cpp" line="999"/>
         <source>Unable to keep installed packages and install</source>
-        <translation type="unfinished"></translation>
+        <translation>Nelze ponechat nainstalované balíčky a provést instalaci</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/model/deblistmodel.cpp" line="139"/>
@@ -169,17 +169,17 @@
     <message>
         <location filename="../src/deb-installer/model/deblistmodel.cpp" line="859"/>
         <source>Dependencies are installed, installing %1 directly</source>
-        <translation type="unfinished"></translation>
+        <translation>Závislosti jsou nainstalovány, přímá instalace %1</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/model/deblistmodel.cpp" line="1000"/>
         <source>Keep mode failed: no zero-removal plan</source>
-        <translation type="unfinished"></translation>
+        <translation>Režim ponechání selhal: neexistuje plán bez odstranění</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/model/deblistmodel.cpp" line="1868"/>
         <source>This package does not have a valid digital signature and has been blocked from installing/running. Go to Security Center &gt; Tools &gt; App Security to change the settings.</source>
-        <translation type="unfinished"></translation>
+        <translation>Tento balíček nemá platný elektronický podpis a jeho instalace/spuštění proto bylo zablokováno. Pokud chcete toto nastavení změnit, jděte do Centrum zabezpečení &gt; Nástroje &gt; Zabezpečení aplikací.</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/model/deblistmodel.cpp" line="1202"/>
@@ -311,27 +311,27 @@
     <message>
         <location filename="../src/deb-installer/view/pages/multipleinstallpage.cpp" line="430"/>
         <source>%1 package(s)</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 balíček(ů)</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/pages/multipleinstallpage.cpp" line="457"/>
         <source>Unable to keep installed packages and install</source>
-        <translation type="unfinished"></translation>
+        <translation>Nelze ponechat nainstalované balíčky a provést instalaci</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/pages/multipleinstallpage.cpp" line="458"/>
         <source>The installation has been terminated; no packages were installed or removed.</source>
-        <translation type="unfinished"></translation>
+        <translation>Instalace byla ukončena; nebyly nainstalovány ani odstraněny žádné balíčky.</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/pages/multipleinstallpage.cpp" line="459"/>
         <source>Back to Installation</source>
-        <translation type="unfinished"></translation>
+        <translation>Zpět na instalaci</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/pages/multipleinstallpage.cpp" line="588"/>
         <source>Install %1 will remove: </source>
-        <translation type="unfinished"></translation>
+        <translation>Instalace %1 odebere: </translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/pages/multipleinstallpage.cpp" line="604"/>
@@ -458,17 +458,17 @@
     <message>
         <location filename="../src/deb-installer/view/pages/settingdialog.cpp" line="82"/>
         <source>To install unsigned apps, go to Security Center &gt; Tools &gt; App Security, and select the app types that can be installed.</source>
-        <translation type="unfinished"></translation>
+        <translation>Pro instalaci nepodepsaných aplikací přejděte do Centrum zabezpečení &gt; Nástroje &gt; Zabezpečení aplikací a vyberte typy aplikací, které lze nainstalovat.</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/pages/settingdialog.cpp" line="84"/>
         <source>Security Center &gt; Tools &gt; App Security</source>
-        <translation type="unfinished"></translation>
+        <translation>Centrum zabezpečení &gt; Nástroje &gt; Zabezpečení aplikací</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/model/packageslistdelegate.cpp" line="267"/>
         <source>Will remove: </source>
-        <translation type="unfinished"></translation>
+        <translation>Odeberou: </translation>
     </message>
 </context>
 <context>
@@ -476,17 +476,17 @@
     <message>
         <location filename="../src/deb-installer/view/widgets/recommendsinfowidget.cpp" line="16"/>
         <source>Install recommended packages</source>
-        <translation type="unfinished"></translation>
+        <translation>Nainstalovat doporučené balíčky</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/widgets/recommendsinfowidget.cpp" line="92"/>
         <source>Will install: </source>
-        <translation type="unfinished"></translation>
+        <translation>Bude nainstalováno: </translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/widgets/recommendsinfowidget.cpp" line="112"/>
         <source> etc. %1 more</source>
-        <translation type="unfinished"></translation>
+        <translation> atd. ještě %1</translation>
     </message>
 </context>
 <context>
@@ -494,43 +494,44 @@
     <message>
         <location filename="../src/deb-installer/view/widgets/removepackagesdialog.cpp" line="33"/>
         <source>Remove other packages?</source>
-        <translation type="unfinished"></translation>
+        <translation>Odstranit ostatní balíčky?</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/widgets/removepackagesdialog.cpp" line="34"/>
         <source>Installing %1 will remove %2 package(s), which may affect your system.</source>
-        <translation type="unfinished"></translation>
+        <translation>Instalace %1 odstraní %2 balíček(ů), což může ovlivnit váš systém.</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/widgets/removepackagesdialog.cpp" line="49"/>
         <source>Show details</source>
-        <translation type="unfinished">Zobrazit podrobnosti</translation>
+        <translation>Zobrazit podrobnosti</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/widgets/removepackagesdialog.cpp" line="60"/>
         <source>%1  version %2  %3
 </source>
-        <translation type="unfinished"></translation>
+        <translation>%1  verze %2  %3
+</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/widgets/removepackagesdialog.cpp" line="86"/>
         <source>Cancel Installation</source>
-        <translation type="unfinished"></translation>
+        <translation>Zrušit instalaci</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/widgets/removepackagesdialog.cpp" line="88"/>
         <source>Keep and Install</source>
-        <translation type="unfinished"></translation>
+        <translation>Ponechat a nainstalovat</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/widgets/removepackagesdialog.cpp" line="90"/>
         <source>Uninstall and Install</source>
-        <translation type="unfinished"></translation>
+        <translation>Odinstalovat a nainstalovat</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/widgets/removepackagesdialog.cpp" line="97"/>
         <source>The package management component on this system does not support keeping installed packages.</source>
-        <translation type="unfinished"></translation>
+        <translation>Komponenta správy balíčků tohoto systému nepodporuje ponechání nainstalovaných balíčků.</translation>
     </message>
 </context>
 <context>
@@ -628,7 +629,7 @@
     <message>
         <location filename="../src/deb-installer/view/pages/singleinstallpage.cpp" line="855"/>
         <source>Install %1 will remove: </source>
-        <translation type="unfinished"></translation>
+        <translation>Instalace %1 odebere: </translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/pages/singleinstallpage.cpp" line="875"/>

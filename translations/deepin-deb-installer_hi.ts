@@ -20,22 +20,22 @@
     <message>
         <location filename="../src/deb-installer/view/pages/backendprocesspage.cpp" line="16"/>
         <source>Loading packages...</source>
-        <translation type="unfinished"></translation>
+        <translation>पैकेज लोड हो रहे हैं...</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/pages/backendprocesspage.cpp" line="17"/>
         <source>%1/%2 loaded</source>
-        <translation type="unfinished"></translation>
+        <translation>%1/%2 लोड हुए</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/pages/backendprocesspage.cpp" line="20"/>
         <source>Initializing...</source>
-        <translation type="unfinished"></translation>
+        <translation>आरंभ हो रहा है...</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/pages/backendprocesspage.cpp" line="34"/>
         <source>Updating package cache...</source>
-        <translation type="unfinished"></translation>
+        <translation>पैकेज कैश अपडेट हो रहा है...</translation>
     </message>
 </context>
 <context>
@@ -62,22 +62,22 @@
         <location filename="../src/deb-installer/view/pages/debinstaller.cpp" line="132"/>
         <location filename="../src/deb-installer/view/pages/debinstaller.cpp" line="556"/>
         <source>Installing other packages... Please open it later.</source>
-        <translation type="unfinished"></translation>
+        <translation>अन्य पैकेज इंस्टॉल हो रहे हैं... कृपया इसे बाद में खोलें।</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/pages/debinstaller.cpp" line="560"/>
         <source>Parsing failed: An illegal file structure was found in the manifest file!</source>
-        <translation type="unfinished"></translation>
+        <translation>पार्सिंग विफल: मैनिफ़ेस्ट फ़ाइल में अवैध फ़ाइल संरचना मिली!</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/pages/debinstaller.cpp" line="562"/>
         <source>Parsing failed: An illegal version number was found in the manifest file!</source>
-        <translation type="unfinished"></translation>
+        <translation>पार्सिंग विफल: मैनिफ़ेस्ट फ़ाइल में अवैध संस्करण संख्या मिली!</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/pages/debinstaller.cpp" line="564"/>
         <source>No deb packages found. Please check the folder.</source>
-        <translation type="unfinished"></translation>
+        <translation>कोई deb पैकेज नहीं मिला। कृपया फ़ोल्डर जाँचें।</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/pages/debinstaller.cpp" line="650"/>
@@ -92,7 +92,7 @@
     <message>
         <location filename="../src/deb-installer/view/pages/debinstaller.cpp" line="666"/>
         <source>No permission to access this folder</source>
-        <translation type="unfinished"></translation>
+        <translation>इस फ़ोल्डर को एक्सेस करने की अनुमति नहीं</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/pages/debinstaller.cpp" line="680"/>
@@ -154,7 +154,7 @@
         <location filename="../src/deb-installer/model/deblistmodel.cpp" line="134"/>
         <location filename="../src/deb-installer/model/deblistmodel.cpp" line="999"/>
         <source>Unable to keep installed packages and install</source>
-        <translation type="unfinished"></translation>
+        <translation>इंस्टॉल किए गए पैकेज रखकर इंस्टॉल करना संभव नहीं</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/model/deblistmodel.cpp" line="139"/>
@@ -169,7 +169,7 @@
     <message>
         <location filename="../src/deb-installer/model/deblistmodel.cpp" line="1868"/>
         <source>This package does not have a valid digital signature and has been blocked from installing/running. Go to Security Center &gt; Tools &gt; App Security to change the settings.</source>
-        <translation type="unfinished"></translation>
+        <translation>इस पैकेज में मान्य डिजिटल हस्ताक्षर नहीं है और इसे इंस्टॉल/चलाने से रोक दिया गया है। सेटिंग बदलने के लिए सुरक्षा केंद्र &gt; टूल &gt; ऐप सुरक्षा पर जाएँ।</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/model/deblistmodel.cpp" line="1202"/>
@@ -206,17 +206,17 @@
     <message>
         <location filename="../src/deb-installer/model/deblistmodel.cpp" line="859"/>
         <source>Dependencies are installed, installing %1 directly</source>
-        <translation type="unfinished"></translation>
+        <translation>निर्भरताएँ इंस्टॉल हैं, %1 सीधे इंस्टॉल किया जा रहा है</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/model/deblistmodel.cpp" line="1000"/>
         <source>Keep mode failed: no zero-removal plan</source>
-        <translation type="unfinished"></translation>
+        <translation>रखने का मोड विफल: बिना हटाए कोई योजना नहीं</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/model/deblistmodel.cpp" line="1164"/>
         <source>Failed to install %1: no valid digital signature</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 इंस्टॉल करने में विफल: कोई मान्य डिजिटल हस्ताक्षर नहीं</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/model/deblistmodel.cpp" line="1300"/>
@@ -311,27 +311,27 @@
     <message>
         <location filename="../src/deb-installer/view/pages/multipleinstallpage.cpp" line="430"/>
         <source>%1 package(s)</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 पैकेज</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/pages/multipleinstallpage.cpp" line="457"/>
         <source>Unable to keep installed packages and install</source>
-        <translation type="unfinished"></translation>
+        <translation>इंस्टॉल किए गए पैकेज रखकर इंस्टॉल करना संभव नहीं</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/pages/multipleinstallpage.cpp" line="458"/>
         <source>The installation has been terminated; no packages were installed or removed.</source>
-        <translation type="unfinished"></translation>
+        <translation>इंस्टॉलेशन समाप्त कर दिया गया; कोई पैकेज इंस्टॉल या हटाया नहीं गया।</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/pages/multipleinstallpage.cpp" line="459"/>
         <source>Back to Installation</source>
-        <translation type="unfinished"></translation>
+        <translation>इंस्टॉलेशन पर वापस जाएँ</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/pages/multipleinstallpage.cpp" line="588"/>
         <source>Install %1 will remove: </source>
-        <translation type="unfinished"></translation>
+        <translation>%1 इंस्टॉल करने पर यह हटेगा: </translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/pages/multipleinstallpage.cpp" line="604"/>
@@ -377,7 +377,7 @@
     <message>
         <location filename="../src/deb-installer/view/pages/packageselectview.cpp" line="23"/>
         <source>Select all</source>
-        <translation type="unfinished"></translation>
+        <translation>सभी चयनित करें</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/pages/packageselectview.cpp" line="24"/>
@@ -458,17 +458,17 @@
     <message>
         <location filename="../src/deb-installer/model/packageslistdelegate.cpp" line="267"/>
         <source>Will remove: </source>
-        <translation type="unfinished"></translation>
+        <translation>हटेगा: </translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/pages/settingdialog.cpp" line="82"/>
         <source>To install unsigned apps, go to Security Center &gt; Tools &gt; App Security, and select the app types that can be installed.</source>
-        <translation type="unfinished"></translation>
+        <translation>बिना हस्ताक्षर वाले ऐप इंस्टॉल करने के लिए सुरक्षा केंद्र &gt; टूल &gt; ऐप सुरक्षा पर जाएँ और वे ऐप प्रकार चुनें जिन्हें इंस्टॉल किया जा सकता है।</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/pages/settingdialog.cpp" line="84"/>
         <source>Security Center &gt; Tools &gt; App Security</source>
-        <translation type="unfinished"></translation>
+        <translation>सुरक्षा केंद्र &gt; टूल &gt; ऐप सुरक्षा</translation>
     </message>
 </context>
 <context>
@@ -476,17 +476,17 @@
     <message>
         <location filename="../src/deb-installer/view/widgets/recommendsinfowidget.cpp" line="16"/>
         <source>Install recommended packages</source>
-        <translation type="unfinished"></translation>
+        <translation>अनुशंसित पैकेज इंस्टॉल करें</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/widgets/recommendsinfowidget.cpp" line="92"/>
         <source>Will install: </source>
-        <translation type="unfinished"></translation>
+        <translation>इंस्टॉल होगा: </translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/widgets/recommendsinfowidget.cpp" line="112"/>
         <source> etc. %1 more</source>
-        <translation type="unfinished"></translation>
+        <translation> आदि %1 और</translation>
     </message>
 </context>
 <context>
@@ -494,43 +494,44 @@
     <message>
         <location filename="../src/deb-installer/view/widgets/removepackagesdialog.cpp" line="33"/>
         <source>Remove other packages?</source>
-        <translation type="unfinished"></translation>
+        <translation>अन्य पैकेज हटाएँ?</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/widgets/removepackagesdialog.cpp" line="34"/>
         <source>Installing %1 will remove %2 package(s), which may affect your system.</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 इंस्टॉल करने पर %2 पैकेज हट जाएँगे, जिससे आपके सिस्टम पर असर पड़ सकता है।</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/widgets/removepackagesdialog.cpp" line="49"/>
         <source>Show details</source>
-        <translation type="unfinished">विवरण दिखाएँ</translation>
+        <translation>विवरण दिखाएँ</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/widgets/removepackagesdialog.cpp" line="60"/>
         <source>%1  version %2  %3
 </source>
-        <translation type="unfinished"></translation>
+        <translation>%1  संस्करण %2  %3
+</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/widgets/removepackagesdialog.cpp" line="86"/>
         <source>Cancel Installation</source>
-        <translation type="unfinished"></translation>
+        <translation>इंस्टॉलेशन रद्द करें</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/widgets/removepackagesdialog.cpp" line="88"/>
         <source>Keep and Install</source>
-        <translation type="unfinished"></translation>
+        <translation>रखें और इंस्टॉल करें</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/widgets/removepackagesdialog.cpp" line="90"/>
         <source>Uninstall and Install</source>
-        <translation type="unfinished"></translation>
+        <translation>अनइंस्टॉल करें और इंस्टॉल करें</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/widgets/removepackagesdialog.cpp" line="97"/>
         <source>The package management component on this system does not support keeping installed packages.</source>
-        <translation type="unfinished"></translation>
+        <translation>इस सिस्टम का पैकेज प्रबंधन घटक इंस्टॉल किए गए पैकेज रखने का समर्थन नहीं करता।</translation>
     </message>
 </context>
 <context>
@@ -628,7 +629,7 @@
     <message>
         <location filename="../src/deb-installer/view/pages/singleinstallpage.cpp" line="855"/>
         <source>Install %1 will remove: </source>
-        <translation type="unfinished"></translation>
+        <translation>%1 इंस्टॉल करने पर यह हटेगा: </translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/pages/singleinstallpage.cpp" line="875"/>
