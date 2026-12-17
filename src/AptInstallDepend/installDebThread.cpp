@@ -366,7 +366,9 @@ void InstallDebThread::immutableProcess()
         return;
     }
     // for immutable system
-    static const QString kImmuEnvEnableWait = "DEEPIN_IMMUTABLE_CTL_WAIT_LOCK";
+    // FIXME: 暂时不设置 DEEPIN_IMMUTABLE_CTL_WAIT_LOCK，避免其它进程持有操作锁时安装/卸载一直等待。
+    // 保留定义方便后续恢复。
+    // static const QString kImmuEnvEnableWait = "DEEPIN_IMMUTABLE_CTL_WAIT_LOCK";
     static const QString kImmuYes = "-y";
     static const QString kImmuAllowDowngrades = "--allow-downgrades";
     static const QString kImmuReinstall = "--reinstall";
@@ -424,8 +426,11 @@ void InstallDebThread::immutableProcess()
     }
     qDebug() << "params:" << params;
 
+    // 不再设置 DEEPIN_IMMUTABLE_CTL_WAIT_LOCK 环境变量：当 deepin-immutable-ctl
+    // 的操作锁被其它进程占用时直接失败，而不是一直等待锁释放。
+    // 如需恢复等待行为，取消下面一行注释即可。
     // enable wait another process release dpkg lock
-    m_proc->setEnv(kImmuEnvEnableWait, "1");
+    // m_proc->setEnv(kImmuEnvEnableWait, "1");
     m_proc->setProgram(kAptBin, params);
     qInfo() << "Exec:" << qPrintable(m_proc->program().join(' '));
 
