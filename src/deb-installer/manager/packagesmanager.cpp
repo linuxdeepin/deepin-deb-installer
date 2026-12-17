@@ -1412,6 +1412,29 @@ QStringList PackagesManager::debFileAvailableRecommends(const QString &filePath)
     // 独立解析推荐包，不复用 packageCandidateChoose()，避免污染硬依赖状态
     // 每个 or-group 只选第一个可满足的候选包（参考 packageCandidateChoose 的 first-satisfiable 模式）
     for (const auto &candidateList : recommends) {
+        // 预扫描 or-group：若组内任一候选已被 Depends 覆盖，或已安装且满足版本约束，
+        // 整组视为已满足，不再提示安装其他候选（与 packageCandidateChoose 的或依赖预检一致）
+        bool groupSatisfied = false;
+        for (const auto &scanInfo : candidateList) {
+            if (dependsPackages.contains(scanInfo.packageName())) {
+                groupSatisfied = true;
+                break;
+            }
+            Package *scanPkg = packageWithArch(scanInfo.packageName(), debArch, scanInfo.multiArchAnnotation());
+            if (!scanPkg)
+                continue;
+            const QString scanInstVer = scanPkg->installedVersion();
+            if (!scanInstVer.isEmpty()
+                && (scanInfo.packageVersion().isEmpty()
+                    || dependencyVersionMatch(Package::compareVersion(scanInstVer, scanInfo.packageVersion()),
+                                              scanInfo.relationType()))) {
+                groupSatisfied = true;
+                break;
+            }
+        }
+        if (groupSatisfied)
+            continue;  // 整组已满足，跳到下一组
+
         for (const auto &info : candidateList) {
             // Depends 已覆盖该候选，安装主包时会一并安装，整组视为已满足
             if (dependsPackages.contains(info.packageName()))
@@ -1427,15 +1450,22 @@ QStringList PackagesManager::debFileAvailableRecommends(const QString &filePath)
                 if (info.packageVersion().isEmpty()
                     || dependencyVersionMatch(Package::compareVersion(installedVersion, info.packageVersion()),
                                               info.relationType())) {
-                    break;
+                    break;  // 已安装且满足约束，整组视为已满足
                 }
-                // 已安装但版本不满足，继续尝试组内其他候选
-                continue;
+                // 已安装但版本不满足约束，fall through 到仓库候选版本校验与冲突检查，
+                // 通过后加入推荐清单供用户勾选升级
             }
 
-            // 版本约束校验：仓库版本需满足推荐包声明的版本约束
+            // 版本约束校验：仓库候选版本需满足推荐包声明的版本约束
+            // 注意：QApt::Package::version() 对已安装包返回已安装版本（非仓库候选版本），
+            // 已安装包须用 availableVersion() 取仓库候选版本；未安装包 version() 即候选版本
             if (!info.packageVersion().isEmpty()) {
-                const int cmp = Package::compareVersion(package->version(), info.packageVersion());
+                const QString candidateVersion = installedVersion.isEmpty()
+                    ? package->version()
+                    : package->availableVersion();
+                if (candidateVersion.isEmpty())
+                    continue;  // 仓库无候选版本，跳过该候选
+                const int cmp = Package::compareVersion(candidateVersion, info.packageVersion());
                 if (!dependencyVersionMatch(cmp, info.relationType()))
                     continue;
             }
