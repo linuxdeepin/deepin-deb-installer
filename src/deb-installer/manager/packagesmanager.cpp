@@ -1459,7 +1459,8 @@ QStringList PackagesManager::debFileAvailableRecommends(const QString &filePath)
             if (recommendedUnsafeToInstall(package))
                 continue;
 
-            const QString choosedName = package->name() + resolvMultiArchAnnotation(QString(), package->architecture());
+            const QString pkgArch = package->controlField(QStringLiteral("Architecture"));
+            const QString choosedName = package->name() + resolvMultiArchAnnotation(QString(), pkgArch.isEmpty() ? package->architecture() : pkgArch);
             if (seen.contains(choosedName))
                 break;  // or-group 已由先前组选中同一包，视为已满足
 
