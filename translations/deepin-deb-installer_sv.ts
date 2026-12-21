@@ -60,7 +60,7 @@
         <location filename="../src/deb-installer/view/pages/debinstaller.cpp" line="764"/>
         <location filename="../src/deb-installer/view/pages/debinstaller.cpp" line="888"/>
         <source>Installing other packages... Please open it later.</source>
-        <translation>Andra paket installeras. Försök igen senare.</translation>
+        <translation>Andra paket installeras. Öppna den igen senare.</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/pages/debinstaller.cpp" line="769"/>
