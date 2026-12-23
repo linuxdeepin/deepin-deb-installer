@@ -263,6 +263,11 @@ private:
     bool confirmRemovePackages();
 
     /**
+     * @brief showKeepModeFailed 保留方案不可行时弹出提示对话框
+     */
+    void showKeepModeFailed();
+
+    /**
      * @brief updateRecommendsBlockVisibility 根据包状态和推荐包列表更新推荐包区块及描述区高度
      */
     void updateRecommendsBlockVisibility();

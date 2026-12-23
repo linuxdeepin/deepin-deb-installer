@@ -657,8 +657,31 @@ bool SingleInstallPage::confirmRemovePackages()
         return false;
     }
 
-    QaptKeepModeCompat::setKeepMode(backend, choice == RemovePackagesDialog::Keep);
+    if (choice == RemovePackagesDialog::Keep) {
+        // 预检保留方案可行性：不可行则弹窗提示并终止安装
+        if (!m_packagesModel->checkKeepModeForAll()) {
+            showKeepModeFailed();
+            QaptKeepModeCompat::setKeepMode(backend, false);
+            return false;
+        }
+
+        QaptKeepModeCompat::setKeepMode(backend, true);
+    } else {
+        QaptKeepModeCompat::setKeepMode(backend, false);
+    }
+
     return true;
+}
+
+void SingleInstallPage::showKeepModeFailed()
+{
+    DDialog dialog(this);
+    dialog.setModal(true);
+    dialog.setIcon(QIcon::fromTheme("di_popwarning"));
+    dialog.setTitle(tr("Unable to keep installed packages and install"));
+    dialog.setMessage(tr("The installation has been terminated; no packages were installed or removed."));
+    dialog.addButton(tr("Back to Installation"), true, DDialog::ButtonRecommend);
+    dialog.exec();
 }
 
 void SingleInstallPage::slotUninstallCurrentPackage()
