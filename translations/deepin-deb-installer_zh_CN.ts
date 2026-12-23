@@ -479,14 +479,19 @@
         <translation>安装推荐包</translation>
     </message>
     <message>
-        <location filename="../src/deb-installer/view/widgets/recommendsinfowidget.cpp" line="92"/>
+        <location filename="../src/deb-installer/view/widgets/recommendsinfowidget.cpp" line="93"/>
         <source>Will install: </source>
         <translation>将会安装：</translation>
     </message>
     <message>
-        <location filename="../src/deb-installer/view/widgets/recommendsinfowidget.cpp" line="112"/>
+        <location filename="../src/deb-installer/view/widgets/recommendsinfowidget.cpp" line="113"/>
         <source> etc. %1 more</source>
         <translation> 等 %1 个</translation>
+    </message>
+    <message>
+        <location filename="../src/deb-installer/view/widgets/recommendsinfowidget.cpp" line="123"/>
+        <source>Total %1 recommended packages</source>
+        <translation>共 %1 个推荐包</translation>
     </message>
 </context>
 <context>

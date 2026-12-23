@@ -27,7 +27,8 @@ RecommendsInfoWidget::RecommendsInfoWidget(QWidget *parent)
 
     // 推荐包提示文本（单行截断 + tooltip），文本水平居中
     // 提示行始终占位（未勾选时为空），避免勾选时改变页面布局高度
-    m_hintLabel->setMinimumHeight(20);
+    const int hintLabelMinHeight = qMax(20, m_hintLabel->fontMetrics().height());
+    m_hintLabel->setMinimumHeight(hintLabelMinHeight);
     m_hintLabel->setWordWrap(false);
     m_hintLabel->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
     m_hintLabel->setAlignment(Qt::AlignCenter);
@@ -117,9 +118,9 @@ void RecommendsInfoWidget::updateHint()
         }
     }
 
-    // 至少显示 1 个包名（带前缀），优先于数量兜底；tooltip 显示完整列表
+    // 兜底：包名无法完整显示时，退化为"将会安装：共 N 个推荐包"，不截断包名
     m_hintLabel->setToolTip(m_packages.join(", "));
-    m_hintLabel->setText(prefix + m_packages.first());
+    m_hintLabel->setText(prefix + tr("Total %1 recommended packages").arg(m_packages.size()));
 }
 
 void RecommendsInfoWidget::resizeEvent(QResizeEvent *event)
