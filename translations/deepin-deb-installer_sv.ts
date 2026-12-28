@@ -212,7 +212,7 @@
     <message>
         <location filename="../src/deb-installer/model/deblistmodel.cpp" line="1438"/>
         <source>This package does not have a valid digital signature. Continue with the installation?</source>
-        <translation>Detta paket saknar en giltig digital signatur. Fortsätt med installationen?</translation>
+        <translation>Det här paketet saknar en giltig digital signatur. Vill du fortsätta med installationen?</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/model/deblistmodel.cpp" line="1440"/>
@@ -434,7 +434,7 @@
     <message>
         <location filename="../src/deb-installer/view/widgets/error_notify_dialog_helper.cpp" line="47"/>
         <source>Unable to install</source>
-        <translation>Kan inte installera</translation>
+        <translation>Kontrollera digitala signaturer om utvecklarläget är aktiverat</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/widgets/error_notify_dialog_helper.cpp" line="52"/>
