@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2022 UnionTech Software Technology Co., Ltd.
+# SPDX-FileCopyrightText: 2022 - 2026 UnionTech Software Technology Co., Ltd.
 #
 # SPDX-License-Identifier: CC0-1.0
 
@@ -166,6 +166,7 @@ file(GLOB_RECURSE APP_SRCS
     ${CMAKE_CURRENT_LIST_DIR}/../src/deb-installer/uab/*.cpp
     ${CMAKE_CURRENT_LIST_DIR}/../src/deb-installer/compatible/*.cpp
     ${CMAKE_CURRENT_LIST_DIR}/../src/deb-installer/immutable/*.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/../src/AptInstallDepend/templateextractor.cpp
 )
 FILE(GLOB allTestSource
     src/*.cpp
@@ -179,6 +180,7 @@ FILE(GLOB allTestSource
 )
 include_directories(src)
 include_directories(${CMAKE_CURRENT_LIST_DIR}/../src/deb-installer/)
+include_directories(${CMAKE_CURRENT_LIST_DIR}/../src/AptInstallDepend/)
 
 # Tell CMake to create the executable
 add_executable(${APP_BIN_NAME_TEST} ${APP_SRCS} ${APP_QRC} ${TEST_ACCESSIBLE_HEADERS_FILES} ${allTestSource})
@@ -188,6 +190,7 @@ target_link_libraries(${APP_BIN_NAME_TEST}
     PUBLIC
     ${LINK_LIBS}
     ${QAPT_LIB}
+    PkgConfig::LIBARCHIVE
     ${GTEST_LIBRARIES}
     ${GTEST_MAIN_LIBRARIES}
     pthread

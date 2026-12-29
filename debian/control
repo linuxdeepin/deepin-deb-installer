@@ -17,6 +17,7 @@ Build-Depends:
  libqapt-qt6-dev,
  libpolkit-qt6-1-dev,
  libgtest-dev,
+ libarchive-dev,
  deepin-gettext-tools,
  dde-file-manager-dev,
 Standards-Version: 4.3.0

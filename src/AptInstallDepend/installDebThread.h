@@ -8,13 +8,10 @@
 #include <QThread>
 #include <QProcess>
 #include <QFile>
-#include <QDir>
 #include <QCommandLineParser>
+#include <QStringList>
 
 #include "kprocess.h"
-
-#define TEMPLATE_DIR "/tmp/DEBIAN_TMP"
-#define TEMPLATE_PATH "/tmp/DEBIAN_TMP/templates"
 
 class InstallDebThread : public QThread
 {
@@ -42,7 +39,7 @@ public:
     virtual ~InstallDebThread();
 
     void setParam(const QStringList &arguments);
-    void getDescription(const QString &debPath);
+    bool getDescription(const QString &debPath);
 
     void run();
 
@@ -58,14 +55,7 @@ private:
     void compatibleProcess();
     void immutableProcess();
     void uabProcessCli();
-
-    // 使用软连接方式解决文件路径中存在空格的问题。
-    QString SymbolicLink(const QString &previousName, const QString &packageName);
-    QString link(const QString &linkPath, const QString &packageName);
-    bool mkTempDir();
-    bool rmTempDir();
-
-    const QString m_tempLinkDir = "/tmp/LinkTemp/";
+    bool readTemplatesOrAbort(const QString &debPath);
 
     QCommandLineParser m_parser;
     Commands m_cmds;
@@ -74,7 +64,7 @@ private:
 
     KProcess *m_proc;
     QStringList m_listParam;
-    QList<QString> m_listDescribeData;
+    QStringList m_listDescribeData;
     int m_resultFlag = -1;
 };
 #endif  // INSTALLDEBTHREAD_H

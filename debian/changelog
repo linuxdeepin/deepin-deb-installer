@@ -1,3 +1,10 @@
+deepin-deb-installer (6.5.57) unstable; urgency=medium
+
+  * fix(immutable): disable DEEPIN_IMMUTABLE_CTL_WAIT_LOCK env
+  * fix(security): avoid fixed /tmp path when reading DebConf templates
+
+ -- liuzhangjian <liuzhangjian@uniontech.com>  Tue, 29 Dec 2026 21:55:19 +0800
+
 deepin-deb-installer (6.5.56) unstable; urgency=medium
 
   * fix: keep rich text in settings hint after theme switch
