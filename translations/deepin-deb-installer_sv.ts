@@ -735,7 +735,7 @@ Systemet eller andra program kanske inte fungerar som de ska</translation>
     <message>
         <location filename="../src/deb-installer/view/pages/uninstallconfirmpage.cpp" line="140"/>
         <source>Are you sure you want to uninstall %1 from compatibility mode? All dependencies will also be removed</source>
-        <translation>Är du säker på att du vill avinstallera %1 i kompatibilitetsläge? Alla beroenden tas också bort</translation>
+        <translation>Vill du verkligen avinstallera %1 från kompatibilitetsläget? Alla beroenden tas också bort</translation>
     </message>
 </context>
 <context>
