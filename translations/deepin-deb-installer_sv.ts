@@ -60,7 +60,7 @@
         <location filename="../src/deb-installer/view/pages/debinstaller.cpp" line="764"/>
         <location filename="../src/deb-installer/view/pages/debinstaller.cpp" line="888"/>
         <source>Installing other packages... Please open it later.</source>
-        <translation>Andra paket installeras. Försök igen senare.</translation>
+        <translation>Andra paket installeras. Öppna programmet igen senare.</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/pages/debinstaller.cpp" line="769"/>
@@ -581,7 +581,7 @@
     <message>
         <location filename="../src/deb-installer/view/pages/singleinstallpage.cpp" line="537"/>
         <source>If this software is an older version (already adapted for a legacy system version), you can try installing it in compatibility mode.</source>
-        <translation>Om det här är en äldre version av programmet, som redan har anpassats för en äldre systemversion, kan du prova att installera den i kompatibilitetsläge.</translation>
+        <translation>Om det här är en äldre version av programmet som redan har anpassats för en äldre systemversion kan du prova att installera den i kompatibilitetsläge.</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/pages/singleinstallpage.cpp" line="538"/>
