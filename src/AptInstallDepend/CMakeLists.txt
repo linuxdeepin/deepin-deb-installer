@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2022 - 2024 UnionTech Software Technology Co., Ltd.
+# SPDX-FileCopyrightText: 2022 - 2026 UnionTech Software Technology Co., Ltd.
 #
 # SPDX-License-Identifier: CC0-1.0
 
@@ -62,4 +62,5 @@ install(TARGETS ${EXE_NAME} DESTINATION bin)
 target_link_libraries(${EXE_NAME}
     PUBLIC
     ${LINK_LIBS}
+    PkgConfig::LIBARCHIVE
     )

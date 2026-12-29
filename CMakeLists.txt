@@ -18,6 +18,9 @@ set(CMAKE_MODULE_PATH ${CMAKE_MODULE_PATH} ${PROJECT_SOURCE_DIR}/cmake)
 # 引入翻译生成
 include(translation-generate)
 
+find_package(PkgConfig REQUIRED)
+pkg_check_modules(LIBARCHIVE REQUIRED IMPORTED_TARGET libarchive)
+
 # Find Qt version
 find_package(QT NAMES Qt6 Qt5 REQUIRED COMPONENTS Core)
 message("   >>> Found Qt version: ${QT_VERSION_MAJOR}")
