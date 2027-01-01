@@ -729,7 +729,7 @@ Wszystkie zależności również zostaną usunięte</translation>
         <location filename="../src/deb-installer/view/pages/uninstallconfirmpage.cpp" line="145"/>
         <source>Are you sure you want to uninstall %1?
 The system or other applications may not work properly</source>
-        <translation>Czy na pewno chcesz odinstalować% 1?
+        <translation>Czy na pewno chcesz odinstalować %1?
 System lub inne aplikacje mogą nie działać poprawnie</translation>
     </message>
     <message>
