@@ -60,7 +60,7 @@
         <location filename="../src/deb-installer/view/pages/debinstaller.cpp" line="764"/>
         <location filename="../src/deb-installer/view/pages/debinstaller.cpp" line="888"/>
         <source>Installing other packages... Please open it later.</source>
-        <translation>Andra paket installeras. Öppna den igen senare.</translation>
+        <translation>Andra paket installeras. Öppna programmet igen senare.</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/pages/debinstaller.cpp" line="769"/>
@@ -212,7 +212,7 @@
     <message>
         <location filename="../src/deb-installer/model/deblistmodel.cpp" line="1438"/>
         <source>This package does not have a valid digital signature. Continue with the installation?</source>
-        <translation>Detta paket saknar en giltig digital signatur. Fortsätt med installationen?</translation>
+        <translation>Det här paketet saknar en giltig digital signatur. Vill du fortsätta med installationen?</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/model/deblistmodel.cpp" line="1440"/>
@@ -367,7 +367,7 @@
     <message>
         <location filename="../src/deb-installer/model/packageslistdelegate.cpp" line="66"/>
         <source>Installed</source>
-        <translation>Installerat</translation>
+        <translation>Installerad</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/model/packageslistdelegate.cpp" line="74"/>
@@ -397,7 +397,7 @@
     <message>
         <location filename="../src/deb-installer/model/packageslistdelegate.cpp" line="277"/>
         <source>Broken dependencies</source>
-        <translation>Felaktiga beroenden</translation>
+        <translation>Olösta beroenden</translation>
     </message>
 </context>
 <context>
@@ -434,7 +434,7 @@
     <message>
         <location filename="../src/deb-installer/view/widgets/error_notify_dialog_helper.cpp" line="47"/>
         <source>Unable to install</source>
-        <translation>Kan inte installera</translation>
+        <translation>Det gick inte att installera</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/widgets/error_notify_dialog_helper.cpp" line="52"/>
@@ -499,7 +499,7 @@
     <message>
         <location filename="../src/deb-installer/view/pages/singleinstallpage.cpp" line="819"/>
         <source>Uninstalling %1 from compatibility mode</source>
-        <translation>Avinstallerar %1 från kompatibilitetsläget</translation>
+        <translation>Avinstallerar %1 i kompatibilitetsläge</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/pages/singleinstallpage.cpp" line="955"/>
@@ -581,7 +581,7 @@
     <message>
         <location filename="../src/deb-installer/view/pages/singleinstallpage.cpp" line="537"/>
         <source>If this software is an older version (already adapted for a legacy system version), you can try installing it in compatibility mode.</source>
-        <translation>Om det här är en äldre version av programmet, som redan har anpassats för en äldre systemversion, kan du prova att installera den i kompatibilitetsläge.</translation>
+        <translation>Om det här är en äldre version av programmet som redan har anpassats för en äldre systemversion kan du prova att installera den i kompatibilitetsläge.</translation>
     </message>
     <message>
         <location filename="../src/deb-installer/view/pages/singleinstallpage.cpp" line="538"/>
@@ -735,7 +735,7 @@ Systemet eller andra program kanske inte fungerar som de ska</translation>
     <message>
         <location filename="../src/deb-installer/view/pages/uninstallconfirmpage.cpp" line="140"/>
         <source>Are you sure you want to uninstall %1 from compatibility mode? All dependencies will also be removed</source>
-        <translation>Är du säker på att du vill avinstallera %1 i kompatibilitetsläge? Alla beroenden tas också bort</translation>
+        <translation>Vill du verkligen avinstallera %1 från kompatibilitetsläget? Alla beroenden tas också bort</translation>
     </message>
 </context>
 <context>
